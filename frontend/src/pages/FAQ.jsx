@@ -12,10 +12,10 @@ import {
   AccordionTrigger,
 } from "../components/ui/accordion";
 
-const BOOKING_URL = "https://klean-barbershop-booking.setmore.com/book";
+import { BOOKING_URL } from "../config/booking";
 
 const faqs = [
-  { question: "Faut-il prendre rendez-vous ?", answer: "Oui, nous vous recommandons de réserver votre créneau en ligne via notre système de réservation Setmore. Cela vous garantit un temps d'attente minimal et une prise en charge rapide. Vous pouvez aussi nous appeler pour réserver." },
+  { question: "Faut-il prendre rendez-vous ?", answer: "Oui, nous vous recommandons de réserver votre créneau en ligne sur Planity, notre système de réservation. Cela vous garantit un temps d'attente minimal et une prise en charge rapide. Vous pouvez aussi nous appeler pour réserver." },
   { question: "Quelles prestations proposez-vous ?", answer: "Nous proposons une gamme complète de services : coupes classiques et modernes, dégradés précis, rasage de tête et de barbe, ainsi que des coiffures afro comme les tresses, twists et locks. Nous offrons également une expérience VIP premium." },
   { question: "Faites-vous les tresses et les locks ?", answer: "Absolument ! Nous sommes spécialisés dans les coiffures afro. Que ce soit pour des braids, twists, locks ou starter locks, notre équipe maîtrise toutes les techniques pour sublimer votre style." },
   { question: "Comment sont calculés les prix pour les coiffures afro ?", answer: "Les prix varient selon la longueur de vos cheveux, le style souhaité et le temps nécessaire. Nous vous invitons à nous contacter pour obtenir un devis personnalisé ou à venir au salon pour une consultation gratuite." },

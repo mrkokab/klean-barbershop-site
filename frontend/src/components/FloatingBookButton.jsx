@@ -1,6 +1,6 @@
 import { Calendar } from "lucide-react";
 
-const BOOKING_URL = "https://www.planity.com/klean-barbershop-braids-locks-91250-tigery";
+import { BOOKING_URL } from "../config/booking";
 
 const FloatingBookButton = () => {
   return (

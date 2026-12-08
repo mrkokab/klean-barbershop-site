@@ -5,7 +5,7 @@ import SEOHead from "../components/SEOHead";
 import BookButton from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
 
-const BOOKING_URL = "https://klean-barbershop-booking.setmore.com/book";
+import { BOOKING_URL } from "../config/booking";
 
 const reviews = [
   { id: 1, text: "Dégradé parfait et coupe très propre. Super accueil et salon magnifique. Je ne vais plus ailleurs !", author: "Maxime D.", rating: 5, service: "Coupe + Dégradé" },
