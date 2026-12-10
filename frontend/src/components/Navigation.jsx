@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { KLEAN_IMAGES } from "../config/images";
 
-const BOOKING_URL = "https://www.planity.com/klean-barbershop-braids-locks-91250-tigery";
+import { BOOKING_URL } from "../config/booking";
 
 const navLinks = [
   { name: "Accueil", path: "/" },

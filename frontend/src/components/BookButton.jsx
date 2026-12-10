@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { trackBookingClick } from "../utils/analytics";
 
-const BOOKING_URL = "https://www.planity.com/klean-barbershop-braids-locks-91250-tigery";
+import { BOOKING_URL } from "../config/booking";
 
 // Reusable booking button with analytics tracking
 const BookButton = ({ 
