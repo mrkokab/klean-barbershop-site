@@ -9,6 +9,7 @@ import { BOOKING_URL } from "../config/booking";
 const navLinks = [
   { name: "Accueil", path: "/" },
   { name: "Prestations", path: "/prestations" },
+  { name: "Pass", path: "/pass" },
   { name: "Expérience VIP", path: "/experience-vip" },
   { name: "Galerie", path: "/galerie" },
   { name: "À propos", path: "/a-propos" },

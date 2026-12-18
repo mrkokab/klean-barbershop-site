@@ -3,7 +3,7 @@
 
 export const seoConfig = {
   siteName: "KLEAN Barbershop",
-  siteUrl: "https://klean-barbershop.fr",
+  siteUrl: "https://www.kleanbarbershop.fr",
   defaultImage: "https://images.pexels.com/photos/2775272/pexels-photo-2775272.jpeg",
   
   pages: {
@@ -21,6 +21,11 @@ export const seoConfig = {
       title: "Expérience VIP | Barbier Luxe Tigery - KLEAN Barbershop",
       description: "Offrez-vous l'expérience KLEAN Exclusive : 3h de soins premium avec coupe, barbe, massage et serviettes chaudes. Barbier haut de gamme à Tigery.",
       keywords: "barbier luxe Tigery, experience VIP barbershop, soin premium homme Essonne"
+    },
+    pass: {
+      title: "Pass annuel 15 coupes - 403 € | KLEAN Barbershop Tigery",
+      description: "Pass annuel KLEAN : 13 coupes payées + 2 offertes (403 €), valable un an, pour vous ou un proche. Paiement en espèces ou par virement. Édition limitée.",
+      keywords: "pass coupe Tigery, forfait barbier Essonne, carnet coupes KLEAN"
     },
     gallery: {
       title: "Galerie | Coupes & Réalisations - KLEAN Barbershop Tigery",
@@ -55,7 +60,7 @@ export const seoConfig = {
     "@type": "BarberShop",
     "name": "KLEAN Barbershop",
     "image": "https://images.pexels.com/photos/2775272/pexels-photo-2775272.jpeg",
-    "url": "https://klean-barbershop.fr",
+    "url": "https://www.kleanbarbershop.fr",
     "telephone": "+33699393917",
     "address": {
       "@type": "PostalAddress",
