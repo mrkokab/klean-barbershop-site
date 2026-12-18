@@ -11,7 +11,7 @@ const fadeInUp = {
   transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] },
 };
 
-const messageWhatsApp = `Bonjour KLEAN, je souhaite réserver mon ${PASS.nom} (${PASS.coupesTotal} coupes – ${PASS.prix} €). Je paierai en espèces au salon / par virement (rayer la mention inutile).`;
+const messageWhatsApp = `Bonjour KLEAN, je souhaite réserver mon ${PASS.nom} (${PASS.coupesTotal} prestations – ${PASS.prix} €). Quand puis-je passer au salon pour le finaliser ?`;
 
 const Pass = () => {
   useEffect(() => {
@@ -19,7 +19,7 @@ const Pass = () => {
   }, []);
 
   const avantages = [
-    { icon: Crown, titre: `${PASS.coupesTotal} coupes`, texte: `${PASS.coupesPayees} coupes payées au tarif de ${PASS.prixCoupe} € + ${PASS.coupesOffertes} coupes offertes.` },
+    { icon: Crown, titre: `${PASS.coupesTotal} prestations`, texte: `${PASS.coupesPayees} payées au tarif de ${PASS.prixCoupe} € + ${PASS.coupesOffertes} offertes. Coupe ou taille de barbe courte ; autres prestations : vous payez la différence.` },
     { icon: Users, titre: "Pour vous ou un proche", texte: "Les coupes du Pass peuvent aussi profiter à un proche, y compris votre enfant." },
     { icon: CalendarClock, titre: "Valable un an", texte: `Utilisable jusqu'au ${PASS.valableJusquau}.` },
   ];
@@ -40,11 +40,11 @@ const Pass = () => {
             </h1>
             <div className="flex items-baseline gap-4 mb-6">
               <span className="font-syne font-bold text-6xl text-gold-400">{PASS.prix}€</span>
-              <span className="text-neutral-500 uppercase tracking-wider">{PASS.coupesTotal} coupes</span>
+              <span className="text-neutral-500 uppercase tracking-wider">{PASS.coupesTotal} prestations</span>
             </div>
             <div className="gold-divider mb-8" />
             <p className="text-neutral-400 text-lg leading-relaxed mb-10">
-              {PASS.coupesPayees} coupes payées + {PASS.coupesOffertes} offertes, à utiliser toute l'année.
+              {PASS.coupesPayees} payées + {PASS.coupesOffertes} offertes, à utiliser toute l'année.
               En vente jusqu'au {PASS.venteJusquau} seulement.
             </p>
             <a
@@ -106,7 +106,14 @@ const Pass = () => {
               <Landmark className="w-6 h-6 text-gold-500 shrink-0 mt-1" />
               <div>
                 <p className="text-white font-semibold">Par virement bancaire</p>
-                <p className="text-neutral-500">Les coordonnées bancaires vous sont communiquées sur WhatsApp après votre demande.</p>
+                <p className="text-neutral-500">Possible une fois votre Pass finalisé au salon.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-5">
+              <Crown className="w-6 h-6 text-gold-500 shrink-0 mt-1" />
+              <div>
+                <p className="text-white font-semibold">Réservez sur WhatsApp, finalisez au salon</p>
+                <p className="text-neutral-500">Votre Pass est remis et activé au salon, après signature des conditions de vente et paiement.</p>
               </div>
             </div>
             <div className="flex items-start gap-5 opacity-60">

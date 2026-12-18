@@ -23,8 +23,8 @@ export const seoConfig = {
       keywords: "barbier luxe Tigery, experience VIP barbershop, soin premium homme Essonne"
     },
     pass: {
-      title: "Pass annuel 15 coupes - 403 € | KLEAN Barbershop Tigery",
-      description: "Pass annuel KLEAN : 13 coupes payées + 2 offertes (403 €), valable un an, pour vous ou un proche. Paiement en espèces ou par virement. Édition limitée.",
+      title: "Pass annuel 15 prestations - 403 € | KLEAN Barbershop Tigery",
+      description: "Pass annuel KLEAN : 13 prestations payées + 2 offertes (403 €), valable un an, pour vous ou un proche. Réservez sur WhatsApp, finalisez au salon. Édition limitée.",
       keywords: "pass coupe Tigery, forfait barbier Essonne, carnet coupes KLEAN"
     },
     gallery: {
