@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, Scissors, Sparkles, Crown } from "lucide-react";
+import { ArrowRight, Crown } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
-import { sectionImages, KLEAN_IMAGES } from "../config/images";
+import { sectionImages } from "../config/images";
+import { grilles, majorations, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, ABONNEMENT_MEMBRE } from "../config/tarifs";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -13,66 +14,63 @@ const fadeInUp = {
 };
 
 const services = {
-  coupes: [
-    { name: "Coupe classique", price: "20€", duration: "40 min", desc: "Coupe soignée avec finitions parfaites" },
-    { name: "Coupe aux ciseaux", price: "25€", duration: "50 min", desc: "Technique traditionnelle pour un rendu naturel" },
-  ],
-  rasage: [
-    { name: "Rasage tête tondeuse", price: "12€", duration: "20 min", desc: "Crâne net et propre" },
-    { name: "Rasage tête", price: "15€", duration: "20 min", desc: "Rasage complet avec finitions" },
-    { name: "Rasage tête + barbe", price: "20€", duration: "30 min", desc: "Combiné tête et barbe" },
-    { name: "Rasage traditionnel tête + barbe", price: "30€", duration: "60 min", desc: "Expérience complète avec serviettes chaudes" },
-  ],
   afro: [
-    { name: "Braids / Tresses", price: "Sur devis", duration: "Variable", desc: "Tresses traditionnelles ou modernes" },
-    { name: "Twists", price: "Sur devis", duration: "Variable", desc: "Twists deux brins ou trois brins" },
-    { name: "Locks", price: "Sur devis", duration: "Variable", desc: "Entretien et création de locks" },
-    { name: "Starter Locks", price: "Sur devis", duration: "Variable", desc: "Démarrage de vos locks" },
+    { name: "Braids / Tresses", price: "Sur devis", desc: "Tresses traditionnelles ou modernes" },
+    { name: "Twists", price: "Sur devis", desc: "Twists deux brins ou trois brins" },
+    { name: "Locks", price: "Sur devis", desc: "Entretien et création de locks" },
+    { name: "Starter Locks", price: "Sur devis", desc: "Démarrage de vos locks" },
   ]
 };
 
-const ServiceCard = ({ service, index }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ delay: index * 0.1, duration: 0.5 }}
-    className="service-price-card group"
-  >
-    <div className="flex justify-between items-start mb-4">
-      <div>
-        <h3 className="text-white font-medium text-lg group-hover:text-gold-400 transition-colors duration-300">
-          {service.name}
+const GrilleTarifs = ({ grille, index }) => {
+  const cols = grille.sansMembre ? null : (grille.colonnes || ["Standard", "Membre"]);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: (index % 2) * 0.1, duration: 0.5 }}
+      className="service-price-card min-w-0"
+    >
+      <div className="flex items-end justify-between gap-4 mb-4 pb-3 border-b border-gold-500/40">
+        <h3 className="font-syne font-bold text-lg text-gold-400 uppercase tracking-widest">
+          {grille.titre} {grille.sousTitre && <span className="text-neutral-500 text-xs normal-case tracking-normal font-normal">{grille.sousTitre}</span>}
         </h3>
-        <p className="text-neutral-600 text-sm mt-1">{service.desc}</p>
+        {cols && (
+          <div className="flex gap-2 sm:gap-4 text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 shrink-0">
+            <span className="w-12 sm:w-16 text-right">{cols[0]}</span>
+            <span className="w-12 sm:w-16 text-right">{cols[1]}</span>
+          </div>
+        )}
       </div>
-      <span className="text-gold-400 font-syne font-bold text-2xl">
-        {service.price}
-      </span>
-    </div>
-    
-    <div className="flex items-center justify-between pt-4 border-t border-white/5">
-      <div className="flex items-center gap-2 text-neutral-600 text-sm">
-        <Clock size={14} />
-        <span>{service.duration}</span>
-      </div>
-      <a
-        href={BOOKING_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-gold-500 text-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:text-gold-300"
-      >
-        Réserver →
-      </a>
-    </div>
-  </motion.div>
-);
+      <ul className="divide-y divide-white/5">
+        {grille.lignes.map((l) => (
+          <li key={l.nom} className="flex items-baseline justify-between gap-4 py-2">
+            <span className="text-neutral-200 min-w-0">
+              {l.nom}
+              {l.detail && <span className="block text-neutral-600 text-xs">{l.detail}</span>}
+            </span>
+            {cols ? (
+              <span className="flex gap-2 sm:gap-4 shrink-0">
+                <span className="w-12 sm:w-16 text-right text-white font-semibold">{l.standard} €</span>
+                <span className={"w-12 sm:w-16 text-right " + (grille.colonnes ? "text-white font-semibold" : "text-gold-400 font-semibold")}>{l.membre == null ? "—" : `${l.membre} €`}</span>
+              </span>
+            ) : (
+              <span className="shrink-0 text-white font-semibold">{l.standard} €</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  );
+};
 
 const Services = () => {
   // Track page view on mount
   useEffect(() => {
     trackPageView("services");
   }, []);
+  const avantDateEffet = new Date() < TARIFS_DATE_EFFET;
 
   return (
     <div data-testid="services-page" className="pt-24 bg-obsidian">
@@ -103,61 +101,29 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Coupes & Rasage */}
-      <section data-testid="coupes-section" className="section-spacing bg-charcoal">
+      {/* Grille tarifaire */}
+      <section data-testid="tarifs-section" className="section-spacing bg-charcoal">
         <div className="section-container">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-            {/* Coupes */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="flex items-center gap-4 mb-10">
-                <div className="w-14 h-14 bg-gold-500/10 flex items-center justify-center">
-                  <Scissors className="w-7 h-7 text-gold-500" />
-                </div>
-                <div>
-                  <h2 className="font-syne font-bold text-2xl md:text-3xl text-white uppercase tracking-tight">
-                    Coupes
-                  </h2>
-                  <p className="text-neutral-600 text-sm">Précision et style</p>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {services.coupes.map((service, index) => (
-                  <ServiceCard key={service.name} service={service} index={index} />
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Rasage */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="flex items-center gap-4 mb-10">
-                <div className="w-14 h-14 bg-gold-500/10 flex items-center justify-center">
-                  <Sparkles className="w-7 h-7 text-gold-500" />
-                </div>
-                <div>
-                  <h2 className="font-syne font-bold text-2xl md:text-3xl text-white uppercase tracking-tight">
-                    Rasage
-                  </h2>
-                  <p className="text-neutral-600 text-sm">Soins et finesse</p>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                {services.rasage.map((service, index) => (
-                  <ServiceCard key={service.name} service={service} index={index} />
-                ))}
-              </div>
-            </motion.div>
+          <p className="text-neutral-400 mb-10 max-w-3xl">
+            {avantDateEffet ? `Nouveaux tarifs en vigueur à partir du ${TARIFS_DATE_TEXTE}.` : `Tarifs en vigueur depuis le ${TARIFS_DATE_TEXTE}.`}{" "}
+            Prix en euros TTC. Le tarif membre est réservé aux abonnés KLEAN ({ABONNEMENT_MEMBRE}) : renseignez-vous au salon.
+          </p>
+          <div className="grid lg:grid-cols-2 gap-8 [&>*]:min-w-0">
+            {grilles.map((g, i) => (
+              <GrilleTarifs key={g.titre} grille={g} index={i} />
+            ))}
+          </div>
+          <div className="mt-12 service-price-card">
+            <h3 className="font-syne font-bold text-lg text-gold-400 uppercase tracking-widest mb-4">Créneaux hors horaires</h3>
+            <ul className="divide-y divide-white/5">
+              {majorations.map((m) => (
+                <li key={m.quand} className="flex items-baseline justify-between gap-4 py-2">
+                  <span className="text-neutral-200">{m.quand}<span className="block text-neutral-600 text-xs">{m.note}</span></span>
+                  <span className="shrink-0 text-gold-400 font-semibold">{m.montant}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-neutral-600 text-xs mt-4">S'ajoute au tarif standard ou membre. Réservation par téléphone. Aucune majoration si le retard vient du salon.</p>
           </div>
         </div>
       </section>

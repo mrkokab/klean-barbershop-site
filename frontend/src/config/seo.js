@@ -14,7 +14,7 @@ export const seoConfig = {
     },
     services: {
       title: "Tarifs & Prestations | KLEAN Barbershop Tigery - Coupes, Barbe, Tresses",
-      description: "Découvrez nos tarifs : coupes dès 20€, rasage barbe, tresses et locks. Barbier professionnel à Tigery (91). Prix transparents, service premium.",
+      description: "Découvrez nos tarifs : coupe adulte 31 €, formules coupe + barbe, rasages, tresses et locks. Barbier professionnel à Tigery (91). Prix transparents, service premium.",
       keywords: "tarif barbier Tigery, prix coupe homme Essonne, coiffeur pas cher Tigery, rasage barbe 91"
     },
     vip: {
