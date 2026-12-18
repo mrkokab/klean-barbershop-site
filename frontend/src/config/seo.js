@@ -3,7 +3,7 @@
 
 export const seoConfig = {
   siteName: "KLEAN Barbershop",
-  siteUrl: "https://klean-barbershop.fr",
+  siteUrl: "https://www.kleanbarbershop.fr",
   defaultImage: "https://images.pexels.com/photos/2775272/pexels-photo-2775272.jpeg",
   
   pages: {
@@ -14,13 +14,18 @@ export const seoConfig = {
     },
     services: {
       title: "Tarifs & Prestations | KLEAN Barbershop Tigery - Coupes, Barbe, Tresses",
-      description: "Découvrez nos tarifs : coupes dès 20€, rasage barbe, tresses et locks. Barbier professionnel à Tigery (91). Prix transparents, service premium.",
+      description: "Découvrez nos tarifs : coupe adulte 31 €, formules coupe + barbe, rasages, tresses et locks. Barbier professionnel à Tigery (91). Prix transparents, service premium.",
       keywords: "tarif barbier Tigery, prix coupe homme Essonne, coiffeur pas cher Tigery, rasage barbe 91"
     },
     vip: {
       title: "Expérience VIP | Barbier Luxe Tigery - KLEAN Barbershop",
       description: "Offrez-vous l'expérience KLEAN Exclusive : 3h de soins premium avec coupe, barbe, massage et serviettes chaudes. Barbier haut de gamme à Tigery.",
       keywords: "barbier luxe Tigery, experience VIP barbershop, soin premium homme Essonne"
+    },
+    pass: {
+      title: "Pass annuel 15 prestations - 403 € | KLEAN Barbershop Tigery",
+      description: "Pass annuel KLEAN : 13 prestations payées + 2 offertes (403 €), valable un an, pour vous ou un proche. Réservez sur WhatsApp, finalisez au salon. Édition limitée.",
+      keywords: "pass coupe Tigery, forfait barbier Essonne, carnet coupes KLEAN"
     },
     gallery: {
       title: "Galerie | Coupes & Réalisations - KLEAN Barbershop Tigery",
@@ -55,7 +60,7 @@ export const seoConfig = {
     "@type": "BarberShop",
     "name": "KLEAN Barbershop",
     "image": "https://images.pexels.com/photos/2775272/pexels-photo-2775272.jpeg",
-    "url": "https://klean-barbershop.fr",
+    "url": "https://www.kleanbarbershop.fr",
     "telephone": "+33699393917",
     "address": {
       "@type": "PostalAddress",

@@ -56,6 +56,7 @@ const Footer = () => {
               {[
                 { name: "Accueil", path: "/" },
                 { name: "Prestations & Tarifs", path: "/prestations" },
+                { name: "Pass annuel", path: "/pass" },
                 { name: "Expérience VIP", path: "/experience-vip" },
                 { name: "Galerie", path: "/galerie" },
                 { name: "Avis clients", path: "/avis" },

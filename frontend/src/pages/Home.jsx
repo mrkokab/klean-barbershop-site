@@ -15,6 +15,7 @@ import SEOHead from "../components/SEOHead";
 import BookButton from "../components/BookButton";
 import GoogleReviewsWidget from "../components/GoogleReviewsWidget";
 import { trackPageView } from "../utils/analytics";
+import { TARIFS_DATE_EFFET } from "../config/tarifs";
 import { heroImages, sectionImages, ambianceImages } from "../config/images";
 
 const fadeInUp = {
@@ -261,14 +262,14 @@ const Home = () => {
                 title: "Coupes & Dégradés",
                 desc: "Coupes classiques, dégradés précis et styles modernes réalisés avec expertise",
                 icon: Scissors,
-                price: "À partir de 20€",
+                price: new Date() < TARIFS_DATE_EFFET ? "Coupe 31€ dès le 26 déc." : "Coupe adulte 31€",
                 duration: "40-50 min"
               },
               {
                 title: "Barbe & Rasage",
                 desc: "Rasage traditionnel, taille et soins de la barbe avec serviettes chaudes",
                 icon: Award,
-                price: "À partir de 12€",
+                price: new Date() < TARIFS_DATE_EFFET ? "Dès 15€ le 26 déc." : "À partir de 15€",
                 duration: "20-60 min"
               },
               {
