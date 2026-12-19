@@ -17,7 +17,7 @@ export const grilles = [
     { nom: "Tête rasée + taille de barbe courte", standard: 46, membre: 40 },
   ]},
   { titre: "Coupes", lignes: [
-    { nom: "Structure ciseaux + bouc moustache", standard: 56, membre: null }, // tarif membre à confirmer par le propriétaire
+    { nom: "Structure ciseaux + bouc moustache", standard: 56, membre: 50 }, // confirmé le 19/12/2026
     { nom: "Structure ciseaux", standard: 51, membre: 45 },
     { nom: "Coupe + bouc moustache", standard: 36, membre: 30 },
     { nom: "Coupe", detail: "Finition ciseaux et coiffage inclus", standard: 31, membre: 25 },
