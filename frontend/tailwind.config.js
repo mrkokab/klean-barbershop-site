@@ -50,9 +50,9 @@ module.exports = {
         }
       },
       fontFamily: {
-        syne: ["Syne", "sans-serif"],
-        manrope: ["Manrope", "sans-serif"],
-        italiana: ["Italiana", "serif"],
+        cinzel: ["Cinzel", "serif"],
+        decorative: ["\"Cinzel Decorative\"", "Cinzel", "serif"],
+        montserrat: ["Montserrat", "sans-serif"],
         elegant: ["Cormorant Garamond", "serif"]
       },
       borderRadius: {

@@ -21,7 +21,7 @@ const Footer = () => {
                 className="w-14 h-14 rounded-full object-cover"
               />
               <div>
-                <span className="font-syne font-bold text-2xl tracking-wider text-white">
+                <span className="font-cinzel font-bold text-2xl tracking-wider text-white">
                   KLEAN
                 </span>
                 <span className="block text-[9px] tracking-[0.3em] text-neutral-600 uppercase">
@@ -49,17 +49,17 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-syne font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8">
+            <h4 className="font-cinzel font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8">
               Navigation
             </h4>
             <ul className="space-y-4">
               {[
                 { name: "Accueil", path: "/" },
                 { name: "Prestations & Tarifs", path: "/prestations" },
-                { name: "Pass annuel", path: "/pass" },
-                { name: "Expérience VIP", path: "/experience-vip" },
+                { name: "Pass & Abonnements", path: "/pass" },
                 { name: "Galerie", path: "/galerie" },
                 { name: "Avis clients", path: "/avis" },
+                { name: "À propos", path: "/a-propos" },
                 { name: "FAQ", path: "/faq" },
               ].map((link) => (
                 <li key={link.path}>
@@ -76,7 +76,7 @@ const Footer = () => {
 
           {/* Hours */}
           <div>
-            <h4 className="font-syne font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8 flex items-center gap-3">
+            <h4 className="font-cinzel font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8 flex items-center gap-3">
               <Clock size={16} className="text-gold-500" />
               Horaires
             </h4>
@@ -100,7 +100,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="font-syne font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8">
+            <h4 className="font-cinzel font-semibold text-white uppercase tracking-[0.2em] text-sm mb-8">
               Contact
             </h4>
             

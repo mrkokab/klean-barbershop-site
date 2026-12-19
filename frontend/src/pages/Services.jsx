@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Crown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
-import { sectionImages } from "../config/images";
 import { grilles, majorations, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, ABONNEMENT_MEMBRE } from "../config/tarifs";
 
 const fadeInUp = {
@@ -33,7 +32,7 @@ const GrilleTarifs = ({ grille, index }) => {
       className="service-price-card min-w-0"
     >
       <div className="flex items-end justify-between gap-4 mb-4 pb-3 border-b border-gold-500/40">
-        <h3 className="font-syne font-bold text-lg text-gold-400 uppercase tracking-widest">
+        <h3 className="font-decorative font-bold text-lg text-gold-400 uppercase tracking-widest">
           {grille.titre} {grille.sousTitre && <span className="text-neutral-500 text-xs normal-case tracking-normal font-normal">{grille.sousTitre}</span>}
         </h3>
         {cols && (
@@ -87,7 +86,7 @@ const Services = () => {
           >
             <span className="premium-label mb-6 block">Tarifs</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-6">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-6">
               Nos <span className="gold-gradient-text">prestations</span>
             </h1>
             
@@ -114,7 +113,7 @@ const Services = () => {
             ))}
           </div>
           <div className="mt-12 service-price-card">
-            <h3 className="font-syne font-bold text-lg text-gold-400 uppercase tracking-widest mb-4">Créneaux hors horaires</h3>
+            <h3 className="font-decorative font-bold text-lg text-gold-400 uppercase tracking-widest mb-4">Créneaux hors horaires</h3>
             <ul className="divide-y divide-white/5">
               {majorations.map((m) => (
                 <li key={m.quand} className="flex items-baseline justify-between gap-4 py-2">
@@ -139,7 +138,7 @@ const Services = () => {
             className="text-center mb-16"
           >
             <span className="premium-label mb-6 block">Expertise afro</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
               Tresses & Locks
             </h2>
             <div className="gold-divider mx-auto mb-8" />
@@ -159,108 +158,13 @@ const Services = () => {
                 transition={{ delay: index * 0.1 }}
                 className="service-card text-center py-12"
               >
-                <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-3">
+                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-3">
                   {service.name}
                 </h3>
                 <p className="text-neutral-600 text-sm mb-4">{service.desc}</p>
                 <span className="text-gold-400 text-sm font-medium">{service.price}</span>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* VIP Experience */}
-      <section data-testid="vip-preview-section" className="section-spacing bg-charcoal relative overflow-hidden">
-        {/* Decorative background */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gold-500/20 to-transparent" />
-        </div>
-        
-        <div className="section-container relative">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative"
-            >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={sectionImages.vipExperience}
-                  alt="Expérience KLEAN Exclusive"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              
-              {/* Price badge */}
-              <div className="absolute -bottom-6 -right-6 bg-gold-500 text-black p-8 text-center">
-                <span className="font-syne font-bold text-4xl block">250€</span>
-                <span className="text-sm uppercase tracking-widest opacity-80">3 heures</span>
-              </div>
-              
-              {/* Decorative corner */}
-              <div className="absolute -top-4 -left-4 w-20 h-20 border-l-2 border-t-2 border-gold-500/30" />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <Crown className="w-6 h-6 text-gold-500" />
-                <span className="premium-label">Service premium</span>
-              </div>
-              
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6 leading-[1.1]">
-                Expérience
-                <span className="block gold-gradient-text mt-2">KLEAN Exclusive</span>
-              </h2>
-              
-              <div className="gold-divider mb-8" />
-              
-              <p className="text-neutral-400 leading-relaxed mb-8">
-                Une expérience premium incluant coupe complète, soin de la barbe, 
-                serviettes chaudes, huiles essentielles et massage du cuir chevelu.
-              </p>
-              
-              <ul className="space-y-4 mb-10">
-                {[
-                  "Coupe et coiffage complets",
-                  "Rasage et soin de barbe",
-                  "Serviettes chaudes relaxantes",
-                  "Huiles essentielles premium",
-                  "Massage du cuir chevelu",
-                  "Boisson offerte"
-                ].map((item, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-center gap-4 text-neutral-300"
-                  >
-                    <div className="w-2 h-2 bg-gold-500" />
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-              
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="services-vip-book-btn"
-                className="btn-book inline-flex items-center gap-3"
-              >
-                <span>Réserver cette expérience</span>
-                <ArrowRight size={18} />
-              </a>
-            </motion.div>
           </div>
         </div>
       </section>
@@ -274,7 +178,7 @@ const Services = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Une question sur nos tarifs ?
             </h2>
             <p className="font-elegant text-xl text-gold-400 italic mb-10">

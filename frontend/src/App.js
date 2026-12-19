@@ -1,9 +1,8 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
-import VipExperience from "./pages/VipExperience";
 import Gallery from "./pages/Gallery";
 import About from "./pages/About";
 import Reviews from "./pages/Reviews";
@@ -18,7 +17,7 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="prestations" element={<Services />} />
-          <Route path="experience-vip" element={<VipExperience />} />
+          <Route path="experience-vip" element={<Navigate to="/prestations" replace />} />
           <Route path="galerie" element={<Gallery />} />
           <Route path="a-propos" element={<About />} />
           <Route path="avis" element={<Reviews />} />

@@ -43,7 +43,7 @@ const About = () => {
           >
             <span className="premium-label mb-6 block">Notre histoire</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-4">
               À propos de
             </h1>
             <p className="font-elegant text-3xl md:text-4xl text-gold-400 italic">
@@ -65,7 +65,7 @@ const About = () => {
             >
               <span className="premium-label mb-6 block">Qui sommes-nous</span>
               
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6 leading-[1.1]">
                 L'art du barbier
                 <span className="block gold-gradient-text mt-2">réinventé</span>
               </h2>
@@ -119,7 +119,7 @@ const About = () => {
             className="text-center mb-20"
           >
             <span className="premium-label mb-6 block">Ce qui nous anime</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
               Nos valeurs
             </h2>
             <div className="gold-divider mx-auto" />
@@ -138,7 +138,7 @@ const About = () => {
                 <div className="w-16 h-16 mx-auto mb-6 bg-gold-500/10 flex items-center justify-center">
                   <value.icon className="w-8 h-8 text-gold-500" />
                 </div>
-                <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-3">
+                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-3">
                   {value.title}
                 </h3>
                 <p className="text-neutral-500 text-sm">{value.description}</p>
@@ -184,7 +184,7 @@ const About = () => {
             >
               <span className="premium-label mb-6 block">Notre espace</span>
               
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6 leading-[1.1]">
                 Un cadre
                 <span className="block gold-gradient-text mt-2">d'exception</span>
               </h2>
@@ -222,7 +222,7 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Venez nous rencontrer
             </h2>
             <p className="font-elegant text-xl text-gold-400 italic mb-10">

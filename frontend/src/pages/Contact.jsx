@@ -42,7 +42,7 @@ const Contact = () => {
           >
             <span className="premium-label mb-6 block">Nous trouver</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-4">
               Contact &
             </h1>
             <p className="font-elegant text-3xl md:text-4xl text-gold-400 italic mb-8">
@@ -77,7 +77,7 @@ const Contact = () => {
                     <div className="w-12 h-12 bg-gold-500/10 flex items-center justify-center">
                       <MapPin className="w-6 h-6 text-gold-500" />
                     </div>
-                    <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide">
+                    <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide">
                       Adresse
                     </h3>
                   </div>
@@ -99,7 +99,7 @@ const Contact = () => {
                     <div className="w-12 h-12 bg-gold-500/10 flex items-center justify-center">
                       <Phone className="w-6 h-6 text-gold-500" />
                     </div>
-                    <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide">
+                    <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide">
                       Téléphone
                     </h3>
                   </div>
@@ -118,7 +118,7 @@ const Contact = () => {
                     <div className="w-12 h-12 bg-gold-500/10 flex items-center justify-center">
                       <Instagram className="w-6 h-6 text-gold-500" />
                     </div>
-                    <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide">
+                    <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide">
                       Instagram
                     </h3>
                   </div>
@@ -140,7 +140,7 @@ const Contact = () => {
                     <div className="w-12 h-12 bg-gold-500/10 flex items-center justify-center">
                       <Clock className="w-6 h-6 text-gold-500" />
                     </div>
-                    <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide">
+                    <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide">
                       Horaires
                     </h3>
                   </div>
@@ -248,7 +248,7 @@ const Contact = () => {
                 <div className="w-14 h-14 mx-auto mb-6 bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
                   <item.icon className="w-7 h-7 text-gold-500" />
                 </div>
-                <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-2">
+                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-2">
                   {item.title}
                 </h3>
                 <p className="text-neutral-600 text-sm mb-4">{item.desc}</p>
@@ -277,7 +277,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Prêt pour une
             </h2>
             <p className="font-elegant text-2xl md:text-3xl text-gold-400 italic mb-10">

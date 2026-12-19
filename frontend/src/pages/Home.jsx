@@ -74,7 +74,7 @@ const Home = () => {
             {/* Main Title */}
             <motion.h1 
               variants={fadeInUp}
-              className="font-syne font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-tight mb-4"
+              className="font-cinzel font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-[0.12em] mb-4"
             >
               KLEAN
             </motion.h1>
@@ -127,7 +127,7 @@ const Home = () => {
             <div className="text-center mb-10">
               <div className="flex items-center justify-center gap-3 mb-4">
                 <Clock size={24} className="text-gold-500" />
-                <h2 className="font-syne font-bold text-2xl md:text-3xl text-white uppercase tracking-tight">
+                <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide">
                   Horaires du salon
                 </h2>
               </div>
@@ -183,7 +183,7 @@ const Home = () => {
             >
               <span className="premium-label mb-6 block">Bienvenue</span>
               
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-8 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-8 leading-[1.1]">
                 L'expérience barbier
                 <span className="block gold-gradient-text mt-2">Premium</span>
               </h2>
@@ -250,7 +250,7 @@ const Home = () => {
             className="text-center mb-20"
           >
             <span className="premium-label mb-6 block">Nos expertises</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
               Prestations
             </h2>
             <div className="gold-divider mx-auto" />
@@ -290,10 +290,10 @@ const Home = () => {
               >
                 <div className="flex items-start justify-between mb-6">
                   <service.icon className="w-10 h-10 text-gold-500 group-hover:scale-110 transition-transform duration-500" />
-                  <span className="text-gold-400 font-syne font-bold text-xl">{service.price}</span>
+                  <span className="text-gold-400 font-cinzel font-bold text-xl">{service.price}</span>
                 </div>
                 
-                <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-3">
+                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-3">
                   {service.title}
                 </h3>
                 
@@ -364,7 +364,7 @@ const Home = () => {
             >
               <span className="premium-label mb-6 block">Notre différence</span>
               
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-8 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-8 leading-[1.1]">
                 Pourquoi choisir
                 <span className="block gold-gradient-text mt-2">KLEAN ?</span>
               </h2>
@@ -409,7 +409,7 @@ const Home = () => {
             className="max-w-3xl mx-auto text-center mb-20"
           >
             <span className="premium-label mb-6 block">Une expérience unique</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
               L'ambiance KLEAN
             </h2>
             <div className="gold-divider mx-auto mb-10" />
@@ -458,7 +458,7 @@ const Home = () => {
               <Instagram size={28} className="text-gold-500" />
             </div>
             
-            <h2 className="font-syne font-bold text-2xl md:text-3xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide mb-4">
               Voir nos coupes sur Instagram
             </h2>
             
@@ -494,7 +494,7 @@ const Home = () => {
           >
             <div className="flex items-center justify-center gap-3 mb-4">
               <MapPin size={24} className="text-gold-500" />
-              <h2 className="font-syne font-bold text-2xl md:text-3xl text-white uppercase tracking-tight">
+              <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide">
                 Nous trouver
               </h2>
             </div>
@@ -566,7 +566,7 @@ const Home = () => {
           >
             <span className="premium-label mb-6 block">Prêt ?</span>
             
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-4">
               Prêt pour une coupe
             </h2>
             <p className="font-elegant text-2xl md:text-3xl text-gold-400 italic mb-10">

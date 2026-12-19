@@ -52,7 +52,7 @@ const VipExperience = () => {
               <span className="premium-label">Service exclusif</span>
             </div>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-4">
               L'expérience
             </h1>
             <p className="font-elegant text-3xl md:text-4xl text-gold-400 italic mb-8">
@@ -80,7 +80,7 @@ const VipExperience = () => {
             className="text-center mb-20"
           >
             <span className="premium-label mb-6 block">Nos prestations VIP</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
               Ce qui nous distingue
             </h2>
             <div className="gold-divider mx-auto" />
@@ -99,7 +99,7 @@ const VipExperience = () => {
                 <div className="w-16 h-16 mx-auto mb-6 bg-gold-500/10 flex items-center justify-center">
                   <feature.icon className="w-8 h-8 text-gold-500" />
                 </div>
-                <h3 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-4">
+                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-4">
                   {feature.title}
                 </h3>
                 <p className="text-neutral-500">{feature.description}</p>
@@ -121,13 +121,13 @@ const VipExperience = () => {
             >
               <span className="premium-label mb-6 block">Forfait premium</span>
               
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6 leading-[1.1]">
                 Expérience
                 <span className="block gold-gradient-text mt-2">KLEAN Exclusive</span>
               </h2>
               
               <div className="flex items-baseline gap-4 mb-8">
-                <span className="font-syne font-bold text-6xl text-gold-400">250€</span>
+                <span className="font-cinzel font-bold text-6xl text-gold-400">250€</span>
                 <span className="text-neutral-600 uppercase tracking-wider">/ 3 heures</span>
               </div>
               
@@ -205,7 +205,7 @@ const VipExperience = () => {
             className="max-w-3xl mx-auto text-center mb-16"
           >
             <span className="premium-label mb-6 block">Notre cadre</span>
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
               Un salon d'exception
             </h2>
             <div className="gold-divider mx-auto mb-8" />
@@ -245,7 +245,7 @@ const VipExperience = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Prêt à vivre
             </h2>
             <p className="font-elegant text-2xl md:text-3xl text-gold-400 italic mb-10">
