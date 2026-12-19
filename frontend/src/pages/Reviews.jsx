@@ -7,6 +7,8 @@ import { trackPageView } from "../utils/analytics";
 
 import { BOOKING_URL } from "../config/booking";
 
+const GOOGLE_AVIS_URL = "https://g.page/r/CTpWVXPdt-sVEAE/review";
+
 const reviews = [
   { id: 1, text: "Dégradé parfait et coupe très propre. Super accueil et salon magnifique. Je ne vais plus ailleurs !", author: "Maxime D.", rating: 5, service: "Coupe + Dégradé" },
   { id: 2, text: "Très professionnel. Un des meilleurs barbers du secteur. Le salon est vraiment classe.", author: "Karim B.", rating: 5, service: "Coupe classique" },
@@ -49,6 +51,16 @@ const Reviews = () => {
               Découvrez ce que nos clients pensent de leur expérience chez KLEAN. 
               Leur satisfaction est notre plus belle récompense.
             </p>
+            <a
+              href={GOOGLE_AVIS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="google-review-btn"
+              className="btn-secondary inline-flex items-center gap-3 mt-8"
+            >
+              <span>Laisser un avis Google</span>
+              <ArrowRight size={18} />
+            </a>
           </motion.div>
         </div>
       </section>

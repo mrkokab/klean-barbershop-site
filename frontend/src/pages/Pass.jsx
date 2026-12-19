@@ -139,7 +139,7 @@ const Pass = () => {
             {[["Coupe", 31, 25], ["Coupe + barbe courte", 46, 40], ["Taille de barbe longue", 36, 30]].map(([nom, std, mbr]) => (
               <div key={nom} className="service-price-card">
                 <p className="text-neutral-300 mb-3">{nom}</p>
-                <p><span className="text-neutral-500 line-through mr-3">{std} €</span><span className="font-cinzel font-bold text-3xl text-gold-400">{mbr} €</span></p>
+                <p><span className="text-neutral-500 line-through mr-3">{std}</span><span className="font-cinzel font-bold text-3xl text-gold-400">{mbr}</span></p>
               </div>
             ))}
           </div>

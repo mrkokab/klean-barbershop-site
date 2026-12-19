@@ -43,7 +43,7 @@ const GrilleTarifs = ({ grille, index }) => {
         )}
       </div>
       <ul className="divide-y divide-white/5">
-        {grille.lignes.map((l) => (
+        {[...grille.lignes].sort((a, b) => b.standard - a.standard).map((l) => (
           <li key={l.nom} className="flex items-baseline justify-between gap-4 py-2">
             <span className="text-neutral-200 min-w-0">
               {l.nom}
@@ -51,11 +51,11 @@ const GrilleTarifs = ({ grille, index }) => {
             </span>
             {cols ? (
               <span className="flex gap-2 sm:gap-4 shrink-0">
-                <span className="w-12 sm:w-16 text-right text-white font-semibold">{l.standard} €</span>
-                <span className={"w-12 sm:w-16 text-right " + (grille.colonnes ? "text-white font-semibold" : "text-gold-400 font-semibold")}>{l.membre == null ? "—" : `${l.membre} €`}</span>
+                <span className="w-12 sm:w-16 text-right text-white font-semibold">{l.standard}</span>
+                <span className={"w-12 sm:w-16 text-right " + (grille.colonnes ? "text-white font-semibold" : "text-gold-400 font-semibold")}>{l.membre == null ? "—" : l.membre}</span>
               </span>
             ) : (
-              <span className="shrink-0 text-white font-semibold">{l.standard} €</span>
+              <span className="shrink-0 text-white font-semibold">{l.standard}</span>
             )}
           </li>
         ))}
@@ -105,7 +105,7 @@ const Services = () => {
         <div className="section-container">
           <p className="text-neutral-400 mb-10 max-w-3xl">
             {avantDateEffet ? `Nouveaux tarifs en vigueur à partir du ${TARIFS_DATE_TEXTE}.` : `Tarifs en vigueur depuis le ${TARIFS_DATE_TEXTE}.`}{" "}
-            Prix en euros TTC. Le tarif membre est réservé aux abonnés KLEAN ({ABONNEMENT_MEMBRE}) : renseignez-vous au salon.
+            Prix en euros, toutes taxes comprises. Tarif membre : abonnés KLEAN ({ABONNEMENT_MEMBRE}).
           </p>
           <div className="grid lg:grid-cols-2 gap-8 [&>*]:min-w-0">
             {grilles.map((g, i) => (

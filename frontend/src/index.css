@@ -179,6 +179,11 @@
 }
 
 @layer utilities {
+  /* Titres de section : Cinzel, seule l'initiale en Cinzel Decorative */
+  .font-decorative::first-letter {
+    font-family: "Cinzel Decorative", Cinzel, serif;
+  }
+
   .text-balance {
     text-wrap: balance;
   }

@@ -369,12 +369,19 @@ const Home = () => {
                 <span className="block gold-gradient-text mt-2">KLEAN ?</span>
               </h2>
               
-              <div className="gold-divider mb-10" />
+              <div className="gold-divider mb-8" />
+
+              <p className="text-neutral-300 leading-relaxed mb-4">
+                Nous suivons les tendances et formons nos équipes pour répondre aux meilleures attentes.
+              </p>
+              <p className="font-elegant italic font-light text-2xl text-gold-400 mb-10">
+                Entre nouveautés et tradition, nous nous adaptons à vous.
+              </p>
 
               <div className="space-y-6">
                 {[
-                  "Dégradés propres et coupes modernes",
-                  "Expertise cheveux afro",
+                  "Dégradés nets, coupes actuelles et classiques maîtrisées",
+                  "Expertise cheveux afro & caucasiens",
                   "Salon élégant et ambiance premium",
                   "Attention aux détails",
                   "Service professionnel",

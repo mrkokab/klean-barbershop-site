@@ -12,6 +12,11 @@ module.exports = {
           600: "#C9A227",
           700: "#A6871F"
         },
+        beige: {
+          100: "#F4EFE4",
+          200: "#E8DCC4",
+          300: "#CFC8B8"
+        },
         obsidian: "#030303",
         charcoal: "#0A0A0A",
         surface: "#111111",
@@ -51,7 +56,7 @@ module.exports = {
       },
       fontFamily: {
         cinzel: ["Cinzel", "serif"],
-        decorative: ["\"Cinzel Decorative\"", "Cinzel", "serif"],
+        decorative: ["Cinzel", "serif"], // initiale en Cinzel Decorative : voir index.css
         montserrat: ["Montserrat", "sans-serif"],
         elegant: ["Cormorant Garamond", "serif"]
       },
