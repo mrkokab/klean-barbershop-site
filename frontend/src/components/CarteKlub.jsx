@@ -75,7 +75,7 @@ const VoletHomeClub = () => (
       <Rubrique titre="Exemples" cols={["Std", "Mbr"]}>
         <Ligne nom="Coupe" a={31} b={25} />
         <Ligne nom="Coupe + barbe courte" a={46} b={40} />
-        <Ligne nom="Coupe ciseaux" a={51} b={45} />
+        <Ligne nom="Structure ciseaux" a={51} b={45} />
       </Rubrique>
     </div>
   </div>
