@@ -17,8 +17,9 @@ export const grilles = [
     { nom: "Tête rasée + taille de barbe courte", standard: 46, membre: 40 },
   ]},
   { titre: "Coupes", lignes: [
-    { nom: "Coupe ciseaux", standard: 51, membre: 45 },
-    { nom: "Coupe + bouc", standard: 36, membre: 30 },
+    { nom: "Structure ciseaux + bouc moustache", standard: 56, membre: null }, // tarif membre à confirmer par le propriétaire
+    { nom: "Structure ciseaux", standard: 51, membre: 45 },
+    { nom: "Coupe + bouc moustache", standard: 36, membre: 30 },
     { nom: "Coupe", detail: "Finition ciseaux et coiffage inclus", standard: 31, membre: 25 },
   ]},
   { titre: "Barbe traditionnelle", lignes: [
@@ -30,7 +31,7 @@ export const grilles = [
     { nom: "Rasage tête", standard: 15, membre: 25 },
     { nom: "Rasage barbe", standard: 15, membre: 25 },
   ]},
-  { titre: "Petites prestations", lignes: [
+  { titre: "Petites prestations", sansMembre: true, lignes: [
     { nom: "Contours tête + bouc", standard: 15, membre: null },
     { nom: "Contours", standard: 10, membre: null },
     { nom: "Rafraîchissement bouc / moustache", standard: 5, membre: null },
@@ -57,3 +58,13 @@ export const majorations = [
   { quand: "Avant l'ouverture (dès 8 h)", montant: "+ 10", note: "Pas de créneau le dimanche matin" },
   { quand: "Après la fermeture (après 20 h, 19 h le dimanche)", montant: "+ 20", note: "Tous les jours, jours de fête compris" },
 ];
+
+// Home Service à domicile — décision du propriétaire (19 décembre 2026) :
+// prestations au tarif standard + forfait déplacement depuis le salon.
+export const homeService = {
+  base: "Toutes les prestations au tarif standard",
+  deplacements: [
+    { quand: "Moins de 30 km et moins de 30 min de trajet", montant: 50 },
+    { quand: "Au-delà de 30 km ou de 30 min de trajet", montant: 80 },
+  ],
+};

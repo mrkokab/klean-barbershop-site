@@ -9,16 +9,13 @@ import { BOOKING_URL } from "../config/booking";
 
 const GOOGLE_AVIS_URL = "https://g.page/r/CTpWVXPdt-sVEAE/review";
 
+// Avis réels recopiés de la fiche Google du salon le 19 décembre 2026 (prénom + initiale).
 const reviews = [
-  { id: 1, text: "Dégradé parfait et coupe très propre. Super accueil et salon magnifique. Je ne vais plus ailleurs !", author: "Maxime D.", rating: 5, service: "Coupe + Dégradé" },
-  { id: 2, text: "Très professionnel. Un des meilleurs barbers du secteur. Le salon est vraiment classe.", author: "Karim B.", rating: 5, service: "Coupe classique" },
-  { id: 3, text: "Excellent travail sur la barbe et la coupe. Je recommande vivement !", author: "Thomas L.", rating: 5, service: "Coupe + Barbe" },
-  { id: 4, text: "Mes tresses sont parfaites, exactement ce que je voulais. Merci pour la patience et le professionnalisme.", author: "Aminata S.", rating: 5, service: "Tresses" },
-  { id: 5, text: "Première visite et je suis conquis. Ambiance top, travail soigné, je reviendrai c'est sûr.", author: "Julien M.", rating: 5, service: "Coupe + Dégradé" },
-  { id: 6, text: "Le rasage traditionnel est une vraie expérience. Serviettes chaudes, huiles, massage... On se sent comme un roi.", author: "Stéphane R.", rating: 5, service: "Rasage traditionnel" },
-  { id: 7, text: "Super salon ! L'équipe est sympa et le résultat toujours au top. Ça fait 6 mois que j'y vais.", author: "Mohamed A.", rating: 5, service: "Coupe classique" },
-  { id: 8, text: "Enfin un barbier qui comprend les cheveux afro. Mes locks sont parfaitement entretenues.", author: "Fabrice K.", rating: 5, service: "Locks" },
-  { id: 9, text: "Rapport qualité-prix excellent. Le salon est beau, l'équipe pro. Que demander de plus ?", author: "Antoine P.", rating: 5, service: "Coupe aux ciseaux" }
+  { id: 1, text: "Très professionnel, je recommande fortement très bon coiffeur et beau salon avec un accueil chaleureux !!", author: "Christy", rating: 5, service: "Avis Google" },
+  { id: 2, text: "J'ai eu une très belle expérience dans ce salon, je recommande fortement. Le patron explique concrètement ce qui va et ce qui ne va pas, de très bon conseil. Je recommande à 100 %.", author: "Matias F.", rating: 5, service: "Avis Google" },
+  { id: 3, text: "Excellente expérience dans ce salon de coiffure avec Kokab ! Très à l'écoute de mes attentes, il fait preuve d'un grand professionnalisme, de beaucoup de rigueur et d'une grande exigence personnelle pour offrir le meilleur résultat possible…", author: "Noah B.", rating: 5, service: "Avis Google" },
+  { id: 4, text: "Très bonne expérience. Patron agréable avec un beau parcours. Un bon moment tout en se faisant coiffer…", author: "Alan G.", rating: 5, service: "Avis Google" },
+  { id: 5, text: "Très accueillant et chaleureux ! La prestation que j'ai prise a été très bien réalisée, je reviendrai. Je recommande vivement ce salon.", author: "Joella N.", rating: 5, service: "Coupe sur mesure · Avis Google" },
 ];
 
 const Reviews = () => {
@@ -68,12 +65,10 @@ const Reviews = () => {
       {/* Stats */}
       <section className="bg-charcoal/50 border-y border-white/5">
         <div className="section-container py-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 gap-8 text-center max-w-xl mx-auto">
             {[
-              { value: "5.0", label: "Note moyenne" },
-              { value: "40+", label: "Clients satisfaits" },
-              { value: "100%", label: "Recommandent" },
-              { value: "3 ans", label: "D'expérience" }
+              { value: "4,9", label: "Note Google" },
+              { value: "72", label: "Avis Google (déc. 2026)" }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}
