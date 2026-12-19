@@ -30,7 +30,7 @@ export const grilles = [
     { nom: "Rasage tête", standard: 15, membre: 25 },
     { nom: "Rasage barbe", standard: 15, membre: 25 },
   ]},
-  { titre: "Petites prestations", lignes: [
+  { titre: "Petites prestations", sansMembre: true, lignes: [
     { nom: "Contours tête + bouc", standard: 15, membre: null },
     { nom: "Contours", standard: 10, membre: null },
     { nom: "Rafraîchissement bouc / moustache", standard: 5, membre: null },
@@ -57,3 +57,13 @@ export const majorations = [
   { quand: "Avant l'ouverture (dès 8 h)", montant: "+ 10", note: "Pas de créneau le dimanche matin" },
   { quand: "Après la fermeture (après 20 h, 19 h le dimanche)", montant: "+ 20", note: "Tous les jours, jours de fête compris" },
 ];
+
+// Home Service à domicile — décision du propriétaire (19 décembre 2026) :
+// prestations au tarif standard + forfait déplacement depuis le salon.
+export const homeService = {
+  base: "Toutes les prestations au tarif standard",
+  deplacements: [
+    { quand: "Moins de 30 km et moins de 30 min de trajet", montant: 50 },
+    { quand: "Au-delà de 30 km ou de 30 min de trajet", montant: 80 },
+  ],
+};

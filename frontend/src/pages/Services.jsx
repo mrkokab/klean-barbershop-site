@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
-import { grilles, majorations, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, ABONNEMENT_MEMBRE } from "../config/tarifs";
+import CarteKlub from "../components/CarteKlub";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -21,55 +21,11 @@ const services = {
   ]
 };
 
-const GrilleTarifs = ({ grille, index }) => {
-  const cols = grille.sansMembre ? null : (grille.colonnes || ["Standard", "Membre"]);
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: (index % 2) * 0.1, duration: 0.5 }}
-      className="service-price-card min-w-0"
-    >
-      <div className="flex items-end justify-between gap-4 mb-4 pb-3 border-b border-gold-500/40">
-        <h3 className="font-decorative font-bold text-lg text-gold-400 uppercase tracking-widest">
-          {grille.titre} {grille.sousTitre && <span className="text-neutral-500 text-xs normal-case tracking-normal font-normal">{grille.sousTitre}</span>}
-        </h3>
-        {cols && (
-          <div className="flex gap-2 sm:gap-4 text-[10px] sm:text-[11px] uppercase tracking-wider text-neutral-500 shrink-0">
-            <span className="w-12 sm:w-16 text-right">{cols[0]}</span>
-            <span className="w-12 sm:w-16 text-right">{cols[1]}</span>
-          </div>
-        )}
-      </div>
-      <ul className="divide-y divide-white/5">
-        {[...grille.lignes].sort((a, b) => b.standard - a.standard).map((l) => (
-          <li key={l.nom} className="flex items-baseline justify-between gap-4 py-2">
-            <span className="text-neutral-200 min-w-0">
-              {l.nom}
-              {l.detail && <span className="block text-neutral-600 text-xs">{l.detail}</span>}
-            </span>
-            {cols ? (
-              <span className="flex gap-2 sm:gap-4 shrink-0">
-                <span className="w-12 sm:w-16 text-right text-white font-semibold">{l.standard}</span>
-                <span className={"w-12 sm:w-16 text-right " + (grille.colonnes ? "text-white font-semibold" : "text-gold-400 font-semibold")}>{l.membre == null ? "—" : l.membre}</span>
-              </span>
-            ) : (
-              <span className="shrink-0 text-white font-semibold">{l.standard}</span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-};
-
 const Services = () => {
   // Track page view on mount
   useEffect(() => {
     trackPageView("services");
   }, []);
-  const avantDateEffet = new Date() < TARIFS_DATE_EFFET;
 
   return (
     <div data-testid="services-page" className="pt-24 bg-obsidian">
@@ -100,30 +56,10 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Grille tarifaire */}
+      {/* Carte des prix interactive */}
       <section data-testid="tarifs-section" className="section-spacing bg-charcoal">
         <div className="section-container">
-          <p className="text-neutral-400 mb-10 max-w-3xl">
-            {avantDateEffet ? `Nouveaux tarifs en vigueur à partir du ${TARIFS_DATE_TEXTE}.` : `Tarifs en vigueur depuis le ${TARIFS_DATE_TEXTE}.`}{" "}
-            Prix en euros, toutes taxes comprises. Tarif membre : abonnés KLEAN ({ABONNEMENT_MEMBRE}).
-          </p>
-          <div className="grid lg:grid-cols-2 gap-8 [&>*]:min-w-0">
-            {grilles.map((g, i) => (
-              <GrilleTarifs key={g.titre} grille={g} index={i} />
-            ))}
-          </div>
-          <div className="mt-12 service-price-card">
-            <h3 className="font-decorative font-bold text-lg text-gold-400 uppercase tracking-widest mb-4">Créneaux hors horaires</h3>
-            <ul className="divide-y divide-white/5">
-              {majorations.map((m) => (
-                <li key={m.quand} className="flex items-baseline justify-between gap-4 py-2">
-                  <span className="text-neutral-200">{m.quand}<span className="block text-neutral-600 text-xs">{m.note}</span></span>
-                  <span className="shrink-0 text-gold-400 font-semibold">{m.montant}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-neutral-600 text-xs mt-4">S'ajoute au tarif standard ou membre. Réservation par téléphone. Aucune majoration si le retard vient du salon.</p>
-          </div>
+          <CarteKlub />
         </div>
       </section>
 
