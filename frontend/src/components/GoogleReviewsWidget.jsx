@@ -115,7 +115,7 @@ const GoogleReviewsWidget = () => {
           className="text-center mb-16"
         >
           <span className="premium-label mb-6 block">Avis Google</span>
-          <h2 className="font-syne font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-6">
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
             Nos clients parlent de nous
           </h2>
           <div className="gold-divider mx-auto mb-8" />
@@ -123,7 +123,7 @@ const GoogleReviewsWidget = () => {
           {/* Rating summary */}
           <div className="flex items-center justify-center gap-6 flex-wrap">
             <div className="flex items-center gap-2">
-              <span className="text-4xl font-syne font-bold text-gold-400">{averageRating}</span>
+              <span className="text-4xl font-cinzel font-bold text-gold-400">{averageRating}</span>
               <div className="flex flex-col items-start">
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (

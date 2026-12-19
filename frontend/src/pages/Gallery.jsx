@@ -68,7 +68,7 @@ const Gallery = () => {
           >
             <span className="premium-label mb-6 block">Portfolio</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-6">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-6">
               <span className="gold-gradient-text">Galerie</span>
             </h1>
             
@@ -284,7 +284,7 @@ const Gallery = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Envie du même résultat ?
             </h2>
             <p className="font-elegant text-xl text-gold-400 italic mb-10">

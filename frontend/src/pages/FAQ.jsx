@@ -16,15 +16,14 @@ import { BOOKING_URL } from "../config/booking";
 
 const faqs = [
   { question: "Faut-il prendre rendez-vous ?", answer: "Oui, nous vous recommandons de réserver votre créneau en ligne sur Planity, notre système de réservation. Cela vous garantit un temps d'attente minimal et une prise en charge rapide. Vous pouvez aussi nous appeler pour réserver." },
-  { question: "Quelles prestations proposez-vous ?", answer: "Nous proposons une gamme complète de services : coupes classiques et modernes, dégradés précis, rasage de tête et de barbe, ainsi que des coiffures afro comme les tresses, twists et locks. Nous offrons également une expérience VIP premium." },
+  { question: "Quelles prestations proposez-vous ?", answer: "Nous proposons une gamme complète de services : coupes classiques et modernes, dégradés précis, rasage de tête et de barbe, ainsi que des coiffures afro comme les tresses, twists et locks. Nous proposons aussi un Pass annuel et un abonnement membre." },
   { question: "Faites-vous les tresses et les locks ?", answer: "Absolument ! Nous sommes spécialisés dans les coiffures afro. Que ce soit pour des braids, twists, locks ou starter locks, notre équipe maîtrise toutes les techniques pour sublimer votre style." },
   { question: "Comment sont calculés les prix pour les coiffures afro ?", answer: "Les prix varient selon la longueur de vos cheveux, le style souhaité et le temps nécessaire. Nous vous invitons à nous contacter pour obtenir un devis personnalisé ou à venir au salon pour une consultation gratuite." },
   { question: "Proposez-vous des soins pour la barbe ?", answer: "Oui, nous offrons plusieurs prestations pour la barbe : taille simple, rasage traditionnel avec serviettes chaudes et huiles, ou rasage combiné tête + barbe. Chaque soin inclut des produits premium pour un résultat impeccable." },
   { question: "Où se situe le salon ?", answer: "Nous sommes situés au 11 Place du Plessis Saucourt, 91250 Tigery, France. Le salon est facilement accessible et dispose d'un parking à proximité." },
   { question: "Quels sont vos horaires ?", answer: "Nous sommes ouverts : Lundi 13h-20h, Mardi à Jeudi 10h-20h, Vendredi et Samedi 10h-21h, Dimanche 13h-19h. Nous vous conseillons de réserver pour vous assurer de la disponibilité." },
   { question: "Quels modes de paiement acceptez-vous ?", answer: "Nous acceptons les paiements en espèces et par carte bancaire. Le paiement s'effectue sur place après la prestation." },
-  { question: "Puis-je offrir une prestation en cadeau ?", answer: "Absolument ! Offrez l'expérience KLEAN à vos proches. Contactez-nous pour organiser un bon cadeau personnalisé, idéal pour toute occasion." },
-  { question: "Que comprend l'Expérience KLEAN Exclusive ?", answer: "Notre forfait VIP à 250€ (3 heures) inclut : consultation personnalisée, coupe et coiffage complets, rasage traditionnel et soin barbe, serviettes chaudes, massage crânien aux huiles essentielles, finitions et styling, ainsi qu'une boisson offerte." }
+  { question: "Puis-je offrir une prestation en cadeau ?", answer: "Absolument ! Offrez l'expérience KLEAN à vos proches. Contactez-nous pour organiser un bon cadeau personnalisé, idéal pour toute occasion." }
 ];
 
 const FAQ = () => {
@@ -47,7 +46,7 @@ const FAQ = () => {
           >
             <span className="premium-label mb-6 block">Vos questions</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-4">
               Questions <span className="gold-gradient-text">fréquentes</span>
             </h1>
             
@@ -84,7 +83,7 @@ const FAQ = () => {
                     className="border border-white/5 bg-obsidian/50 px-8 data-[state=open]:border-gold-500/30 transition-all duration-300"
                   >
                     <AccordionTrigger 
-                      className="py-6 text-left font-syne font-medium text-white hover:text-gold-400 transition-colors [&[data-state=open]]:text-gold-400"
+                      className="py-6 text-left font-cinzel font-medium text-white hover:text-gold-400 transition-colors [&[data-state=open]]:text-gold-400"
                       data-testid={`faq-question-${index}`}
                     >
                       {faq.question}
@@ -109,7 +108,7 @@ const FAQ = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
                 Une autre question ?
               </h2>
               <p className="font-elegant text-xl text-gold-400 italic mb-8">

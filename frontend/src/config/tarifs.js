@@ -54,6 +54,6 @@ export const grilles = [
 ];
 
 export const majorations = [
-  { quand: "Avant l'ouverture (dès 8 h)", montant: "+ 10 €", note: "Pas de créneau le dimanche matin" },
-  { quand: "Après la fermeture (après 20 h, 19 h le dimanche)", montant: "+ 20 €", note: "Tous les jours, jours de fête compris" },
+  { quand: "Avant l'ouverture (dès 8 h)", montant: "+ 10", note: "Pas de créneau le dimanche matin" },
+  { quand: "Après la fermeture (après 20 h, 19 h le dimanche)", montant: "+ 20", note: "Tous les jours, jours de fête compris" },
 ];

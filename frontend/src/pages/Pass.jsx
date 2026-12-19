@@ -35,11 +35,11 @@ const Pass = () => {
               <Crown className="w-5 h-5 text-gold-500" />
               <span className="premium-label">Édition limitée à {PASS.quota} Pass</span>
             </div>
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl text-white uppercase tracking-wide mb-4">
               {PASS.nom}
             </h1>
             <div className="flex items-baseline gap-4 mb-6">
-              <span className="font-syne font-bold text-6xl text-gold-400">{PASS.prix}€</span>
+              <span className="font-cinzel font-bold text-6xl text-gold-400">{PASS.prix}€</span>
               <span className="text-neutral-500 uppercase tracking-wider">{PASS.coupesTotal} prestations</span>
             </div>
             <div className="gold-divider mb-8" />
@@ -80,7 +80,7 @@ const Pass = () => {
                 <div className="w-16 h-16 mx-auto mb-6 bg-gold-500/10 flex items-center justify-center">
                   <a.icon className="w-8 h-8 text-gold-500" />
                 </div>
-                <h2 className="font-syne font-semibold text-xl text-white uppercase tracking-wide mb-4">{a.titre}</h2>
+                <h2 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-4">{a.titre}</h2>
                 <p className="text-neutral-500">{a.texte}</p>
               </motion.div>
             ))}
@@ -91,7 +91,7 @@ const Pass = () => {
       <section className="section-spacing bg-obsidian">
         <div className="section-container max-w-3xl">
           <span className="premium-label mb-6 block">Paiement</span>
-          <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-8">
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-8">
             Comment régler votre Pass
           </h2>
           <div className="space-y-6">
@@ -124,6 +124,28 @@ const Pass = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Abonnement mensuel — contenu repris des affiches tarifaires (tarif membre 6 €/mois) */}
+      <section className="section-spacing bg-charcoal">
+        <div className="section-container max-w-4xl">
+          <span className="premium-label mb-6 block">Abonnement mensuel</span>
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
+            Membre KLEAN
+          </h2>
+          <p className="font-elegant italic font-light text-2xl text-gold-400 mb-8">6 € par mois, le tarif membre toute l'année.</p>
+          <div className="grid sm:grid-cols-3 gap-6 mb-8">
+            {[["Coupe", 31, 25], ["Coupe + barbe courte", 46, 40], ["Taille de barbe longue", 36, 30]].map(([nom, std, mbr]) => (
+              <div key={nom} className="service-price-card">
+                <p className="text-neutral-300 mb-3">{nom}</p>
+                <p><span className="text-neutral-500 line-through mr-3">{std}</span><span className="font-cinzel font-bold text-3xl text-gold-400">{mbr}</span></p>
+              </div>
+            ))}
+          </div>
+          <p className="text-neutral-400 leading-relaxed">
+            Le tarif membre s'applique aux coupes, barbes et formules (voir la page Prestations). Les petites prestations, rasages et tarifs étudiants et enfants n'ont pas de tarif membre. Renseignez-vous au salon.
+          </p>
         </div>
       </section>
     </div>

@@ -7,6 +7,8 @@ import { trackPageView } from "../utils/analytics";
 
 import { BOOKING_URL } from "../config/booking";
 
+const GOOGLE_AVIS_URL = "https://g.page/r/CTpWVXPdt-sVEAE/review";
+
 const reviews = [
   { id: 1, text: "Dégradé parfait et coupe très propre. Super accueil et salon magnifique. Je ne vais plus ailleurs !", author: "Maxime D.", rating: 5, service: "Coupe + Dégradé" },
   { id: 2, text: "Très professionnel. Un des meilleurs barbers du secteur. Le salon est vraiment classe.", author: "Karim B.", rating: 5, service: "Coupe classique" },
@@ -39,7 +41,7 @@ const Reviews = () => {
           >
             <span className="premium-label mb-6 block">Témoignages</span>
             
-            <h1 className="font-syne font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-tighter mb-4">
+            <h1 className="font-cinzel font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white uppercase tracking-wide mb-4">
               Avis <span className="gold-gradient-text">clients</span>
             </h1>
             
@@ -49,6 +51,16 @@ const Reviews = () => {
               Découvrez ce que nos clients pensent de leur expérience chez KLEAN. 
               Leur satisfaction est notre plus belle récompense.
             </p>
+            <a
+              href={GOOGLE_AVIS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="google-review-btn"
+              className="btn-secondary inline-flex items-center gap-3 mt-8"
+            >
+              <span>Laisser un avis Google</span>
+              <ArrowRight size={18} />
+            </a>
           </motion.div>
         </div>
       </section>
@@ -70,7 +82,7 @@ const Reviews = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <span className="font-syne font-bold text-4xl md:text-5xl text-gold-400 block mb-2">
+                <span className="font-cinzel font-bold text-4xl md:text-5xl text-gold-400 block mb-2">
                   {stat.value}
                 </span>
                 <span className="text-neutral-600 text-xs uppercase tracking-[0.2em]">
@@ -125,7 +137,7 @@ const Reviews = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-syne font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">
               Rejoignez nos clients satisfaits
             </h2>
             <p className="font-elegant text-xl text-gold-400 italic mb-10">

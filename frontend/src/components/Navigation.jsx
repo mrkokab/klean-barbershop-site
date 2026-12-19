@@ -6,16 +6,21 @@ import { KLEAN_IMAGES } from "../config/images";
 
 import { BOOKING_URL } from "../config/booking";
 
+// Menu court : l'accueil passe par le logo ; À propos et FAQ sont dans le pied de page et le menu mobile.
 const navLinks = [
-  { name: "Accueil", path: "/" },
   { name: "Prestations", path: "/prestations" },
-  { name: "Pass", path: "/pass" },
-  { name: "Expérience VIP", path: "/experience-vip" },
+  { name: "Pass & Abonnements", path: "/pass" },
   { name: "Galerie", path: "/galerie" },
-  { name: "À propos", path: "/a-propos" },
   { name: "Avis", path: "/avis" },
-  { name: "FAQ", path: "/faq" },
   { name: "Contact", path: "/contact" },
+];
+const mobileLinks = [
+  { name: "Accueil", path: "/" },
+  ...navLinks.slice(0, 3),
+  { name: "À propos", path: "/a-propos" },
+  navLinks[3],
+  { name: "FAQ", path: "/faq" },
+  navLinks[4],
 ];
 
 const Navigation = () => {
@@ -68,7 +73,7 @@ const Navigation = () => {
                 className={`rounded-full object-cover transition-all duration-500 ${isScrolled ? 'w-10 h-10' : 'w-12 h-12'}`}
               />
               <div className="hidden sm:block">
-                <span className="font-syne font-bold text-xl tracking-wider text-white group-hover:text-gold-400 transition-colors duration-300">
+                <span className="font-cinzel font-bold text-xl tracking-wider text-white group-hover:text-gold-400 transition-colors duration-300">
                   KLEAN
                 </span>
                 <span className="block text-[9px] tracking-[0.35em] text-neutral-600 uppercase">
@@ -78,7 +83,7 @@ const Navigation = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-10">
+            <div className="hidden lg:flex items-center gap-8 xl:gap-10">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
@@ -132,7 +137,7 @@ const Navigation = () => {
           >
             <div className="h-full flex flex-col justify-center section-container">
               <nav className="space-y-2">
-                {navLinks.map((link, index) => (
+                {mobileLinks.map((link, index) => (
                   <motion.div
                     key={link.path}
                     initial={{ opacity: 0, x: -30 }}
@@ -142,7 +147,7 @@ const Navigation = () => {
                     <Link
                       to={link.path}
                       data-testid={`mobile-nav-link-${link.path.replace("/", "") || "home"}`}
-                      className={`block py-3 text-3xl font-syne font-semibold tracking-wide transition-colors duration-300 ${
+                      className={`block py-2 text-2xl font-cinzel font-semibold tracking-wide transition-colors duration-300 ${
                         location.pathname === link.path
                           ? "text-gold-400"
                           : "text-white/60 hover:text-white"
