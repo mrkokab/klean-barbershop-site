@@ -101,8 +101,8 @@ const GoogleReviewCard = ({ review, index }) => (
 );
 
 const GoogleReviewsWidget = () => {
-  const averageRating = 5.0;
-  const totalReviews = 40;
+  const averageRating = "4,9"; // fiche Google au 19 décembre 2026
+  const totalReviews = 72;
 
   return (
     <section data-testid="google-reviews-widget" className="section-spacing bg-charcoal">
@@ -130,7 +130,7 @@ const GoogleReviewsWidget = () => {
                     <Star key={i} size={16} className="fill-gold-500 text-gold-500" />
                   ))}
                 </div>
-                <span className="text-neutral-500 text-xs">{totalReviews}+ avis Google</span>
+                <span className="text-neutral-500 text-xs">{totalReviews} avis Google</span>
               </div>
             </div>
           </div>

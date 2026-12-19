@@ -8,7 +8,7 @@ import { PASS } from "../config/pass";
 import { grilles, majorations, homeService, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE } from "../config/tarifs";
 
 // Carte des prix « pliée en 4 » : papier beige, encre noire, accents or. Prix sans symbole (mention TTC en euros en pied de carte).
-const VOLETS = ["Bienvenue", "Home Service & Club", "Pass annuel", "Tarifs"];
+const VOLETS = ["Bienvenue", "Home Service & Klub", "Pass annuel", "Tarifs", "Étudiants & enfants"];
 
 const Ligne = ({ nom, detail, a, b }) => (
   <li className="flex items-baseline gap-3 py-1.5">
@@ -40,12 +40,17 @@ const Couverture = ({ aller }) => (
   <div className="h-full flex flex-col items-center justify-center text-center px-6">
     <MonogrammeKK className="w-28 text-gold-700 mb-8" />
     <p className="font-cinzel text-5xl sm:text-6xl tracking-[0.25em] text-neutral-900 pl-[0.25em]">KLEAN</p>
-    <p className="font-elegant italic font-light text-2xl sm:text-3xl text-gold-700 mt-4">Welcome to the KLUB of Klean</p>
+    <p className="mt-5 leading-tight">
+      <span className="block font-elegant italic font-light text-xl sm:text-2xl text-neutral-800">Welcome to the</span>
+      <span className="font-cinzel text-2xl sm:text-3xl tracking-[0.2em] text-gold-700">KLUB</span>
+      <span className="font-elegant italic font-light text-xl sm:text-2xl text-neutral-800 mx-3">of</span>
+      <span className="font-cinzel text-2xl sm:text-3xl tracking-[0.2em] text-gold-700">KLEAN</span>
+    </p>
     <div className="w-12 h-px bg-gold-700 my-8" />
     <nav className="space-y-2">
       {VOLETS.slice(1).map((v, i) => (
         <button key={v} onClick={() => aller(i + 1)} className="block mx-auto text-[11px] tracking-[0.3em] uppercase text-neutral-700 hover:text-gold-700 transition-colors">
-          <span className="font-cinzel text-gold-700 mr-3">{["I", "II", "III"][i]}</span>{v}
+          <span className="font-cinzel text-gold-700 mr-3">{["I", "II", "III", "IV"][i]}</span>{v}
         </button>
       ))}
     </nav>
@@ -90,9 +95,9 @@ const VoletPass = () => (
   </div>
 );
 
-const VoletTarifs = () => (
+const VoletTarifs = ({ groupe }) => (
   <div className="sm:columns-2 gap-x-10">
-    {grilles.map((g) => {
+    {grilles.filter((g) => (groupe === "jeunes") === Boolean(g.sansMembre && g.sousTitre)).map((g) => {
       const cols = g.sansMembre ? null : (g.colonnes ? ["Tond.", "Trad."] : ["Std", "Mbr"]);
       return (
         <Rubrique key={g.titre} titre={g.titre} sous={g.sousTitre} cols={cols}>
@@ -102,9 +107,11 @@ const VoletTarifs = () => (
         </Rubrique>
       );
     })}
-    <Rubrique titre="Hors horaires">
-      {majorations.map((m) => <Ligne key={m.quand} nom={m.quand} detail={m.note} a={m.montant} />)}
-    </Rubrique>
+    {groupe !== "jeunes" && (
+      <Rubrique titre="Hors horaires">
+        {majorations.map((m) => <Ligne key={m.quand} nom={m.quand} detail={m.note} a={m.montant} />)}
+      </Rubrique>
+    )}
   </div>
 );
 
@@ -130,7 +137,7 @@ const CarteKlub = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [page, aller]);
 
-  const contenu = [<Couverture aller={aller} />, <VoletHomeClub />, <VoletPass />, <VoletTarifs />][page];
+  const contenu = [<Couverture aller={aller} />, <VoletHomeClub />, <VoletPass />, <VoletTarifs groupe="adultes" />, <VoletTarifs groupe="jeunes" />][page];
   const avant = new Date() < TARIFS_DATE_EFFET;
 
   return (
@@ -158,7 +165,7 @@ const CarteKlub = () => {
             {page > 0 && <MonogrammeKK className="absolute right-6 bottom-6 w-40 sm:w-56 text-neutral-900 opacity-[0.04] pointer-events-none" title="" />}
             {page > 0 && (
               <p className="text-center text-[10px] tracking-[0.4em] uppercase text-gold-700 mb-6">
-                <span className="font-cinzel">{["", "I", "II", "III"][page]}</span> · {VOLETS[page]}
+                <span className="font-cinzel">{["", "I", "II", "III", "IV"][page]}</span> · {VOLETS[page]}
               </p>
             )}
             {contenu}
