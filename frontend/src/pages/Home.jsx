@@ -15,7 +15,7 @@ import SEOHead from "../components/SEOHead";
 import BookButton from "../components/BookButton";
 import GoogleReviewsWidget from "../components/GoogleReviewsWidget";
 import { trackPageView } from "../utils/analytics";
-import { TARIFS_DATE_EFFET } from "../config/tarifs";
+import { TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, prixDe } from "../config/tarifs";
 import { heroImages, sectionImages, ambianceImages } from "../config/images";
 
 const fadeInUp = {
@@ -262,7 +262,7 @@ const Home = () => {
                 title: "Coupes & Dégradés",
                 desc: "Coupes classiques, dégradés précis et styles modernes réalisés avec expertise",
                 icon: Scissors,
-                price: new Date() < TARIFS_DATE_EFFET ? "Coupe 31€ dès le 26 déc." : "Coupe adulte 31€",
+                price: new Date() < TARIFS_DATE_EFFET ? `Coupe ${prixDe("Coupe")?.standard}€ dès le ${TARIFS_DATE_TEXTE.replace(/ \d{4}$/, "")}` : `Coupe adulte ${prixDe("Coupe")?.standard}€`,
                 duration: "40-50 min"
               },
               {

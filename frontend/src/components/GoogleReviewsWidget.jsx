@@ -1,53 +1,13 @@
 import { motion } from "framer-motion";
 import { Star, MapPin, ExternalLink } from "lucide-react";
+import avis from "../content/avis.json";
 
 // Google Reviews Widget - Vrais avis clients de Google Business
 // Dernière mise à jour : Mars 2026
 
 const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=KLEAN+Barbershop+Braids+Locks+Tigery+Avis&rflfq=1&tbm=lcl#lkt=LocalPoiReviews";
 
-const googleReviews = [
-  {
-    id: 1,
-    author: "Aurélien L.",
-    avatar: "A",
-    rating: 5,
-    isLocalGuide: false,
-    text: "Super salon ! Toujours très bien accueilli, ambiance agréable et résultat au top à chaque fois. Je ressors toujours satisfait. Je recommande sans hésiter !"
-  },
-  {
-    id: 2,
-    author: "Michaël T.",
-    avatar: "M",
-    rating: 5,
-    isLocalGuide: true,
-    text: "Un accueil sympathique. Très satisfait de la prestation. Il prend le temps avec ses clients, ses gestes sont précis. De très bons produits utilisés. J'y reviendrais sans hésiter."
-  },
-  {
-    id: 3,
-    author: "Beatrice S.",
-    avatar: "B",
-    rating: 5,
-    isLocalGuide: true,
-    text: "Très professionnel et il prend son temps avec le client. C'est très agréable ce genre de prestation dans le coin. Faut continuer on reviendra !"
-  },
-  {
-    id: 4,
-    author: "Swody H.",
-    avatar: "S",
-    rating: 5,
-    isLocalGuide: false,
-    text: "J'ai pas pour habitude de mettre des avis mais obligé de donner de la force à cet établissement, deuxième fois que je vais là-bas et je ressors une fois de plus avec une coupe parfaite, vous pouvez y aller les yeux fermés, le barber est à l'écoute, soigneux et vraiment professionnel. +1 aussi pour l'ambiance, il échange avec vous durant toute la presta, ce qui est assez rare et tout ça pour des prix vraiment abordables."
-  },
-  {
-    id: 5,
-    author: "Mahfoud B.",
-    avatar: "M",
-    rating: 5,
-    isLocalGuide: false,
-    text: "Enfin depuis le temps que je rêvais qu'un bon barber shop s'installe sur la place. Très bon accueil dégradé réalisé à la perfection. Le salon est propre on s'y sent bien tout de suite facilité pour la prise de rendez-vous et facilité pour se garer bref 5 étoiles je recommande."
-  }
-];
+const googleReviews = avis.accueil.map((r, i) => ({ id: i + 1, author: r.auteur, avatar: (r.auteur || "?").charAt(0).toUpperCase(), rating: r.note, isLocalGuide: Boolean(r.local_guide), text: r.texte }));
 
 const GoogleReviewCard = ({ review, index }) => (
   <motion.div
@@ -101,8 +61,8 @@ const GoogleReviewCard = ({ review, index }) => (
 );
 
 const GoogleReviewsWidget = () => {
-  const averageRating = "4,9"; // fiche Google au 19 décembre 2026
-  const totalReviews = 72;
+  const averageRating = avis.note_google;
+  const totalReviews = avis.nombre_avis_google;
 
   return (
     <section data-testid="google-reviews-widget" className="section-spacing bg-charcoal">
