@@ -1,0 +1,113 @@
+# Back-office KLEAN — Decap CMS. Chaque « Publier » crée une modification (commit) sur GitHub,
+# puis Vercel remet le site à jour en 1 à 2 minutes. Retour arrière possible dans l'historique GitHub.
+locale: fr
+backend:
+  name: github
+  repo: mrkokab/klean-barbershop-site
+  branch: main
+  base_url: https://www.kleanbarbershop.fr
+  auth_endpoint: api/auth
+  commit_messages:
+    update: "Back-office : mise à jour de {{slug}}"
+publish_mode: simple
+media_folder: frontend/public/images/uploads
+public_folder: /images/uploads
+site_url: https://www.kleanbarbershop.fr
+display_url: https://www.kleanbarbershop.fr
+
+collections:
+  - name: contenu
+    label: Contenu du site
+    editor: { preview: false }
+    files:
+      - name: tarifs
+        label: Tarifs
+        file: frontend/src/content/tarifs.json
+        format: json
+        fields:
+          - { name: date_effet, label: "Date d'entrée en vigueur", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+          - { name: date_effet_texte, label: "Date en toutes lettres (affichée)", widget: string, hint: "Ex. : 26 décembre 2026" }
+          - { name: abonnement_membre, label: "Prix de l'abonnement membre (texte affiché)", widget: string, hint: "Ex. : 6 € par mois" }
+          - name: grilles
+            label: Catégories de prestations
+            label_singular: catégorie
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: sous_titre, label: "Sous-titre (ex. : de 13 à 19 ans)", widget: string, required: false }
+              - { name: jeunes, label: "Catégorie Étudiants ou Enfants (volet séparé)", widget: boolean, default: false }
+              - { name: sans_membre, label: "Pas de tarif membre dans cette catégorie", widget: boolean, default: false }
+              - { name: colonnes, label: "Noms des 2 colonnes de prix (sinon Standard / Membre)", widget: list, required: false, hint: "Uniquement pour les rasages : Tondeuse, Traditionnel" }
+              - name: lignes
+                label: Prestations
+                label_singular: prestation
+                widget: list
+                summary: "{{fields.nom}} — {{fields.standard}}"
+                fields:
+                  - { name: nom, label: Nom, widget: string }
+                  - { name: detail, label: "Précision (petite ligne en italique)", widget: string, required: false }
+                  - { name: standard, label: "Prix standard (ou tondeuse)", widget: number, value_type: int, min: 0 }
+                  - { name: membre, label: "Prix membre (ou traditionnel) — vide si aucun", widget: number, value_type: int, min: 0, required: false }
+          - name: majorations
+            label: Créneaux hors horaires
+            widget: list
+            summary: "{{fields.quand}} {{fields.montant}}"
+            fields:
+              - { name: quand, label: Quand, widget: string }
+              - { name: montant, label: "Montant affiché (ex. : + 20)", widget: string }
+              - { name: note, label: Précision, widget: string, required: false }
+          - name: home_service
+            label: Home Service
+            widget: object
+            fields:
+              - { name: base, label: "Phrase d'introduction", widget: string }
+              - name: deplacements
+                label: Forfaits déplacement
+                widget: list
+                summary: "{{fields.quand}} : {{fields.montant}}"
+                fields:
+                  - { name: quand, label: Condition, widget: string }
+                  - { name: montant, label: Montant, widget: number, value_type: int, min: 0 }
+      - name: pass
+        label: Pass annuel
+        file: frontend/src/content/pass.json
+        format: json
+        fields:
+          - { name: nom, label: Nom du Pass, widget: string }
+          - { name: coupesPayees, label: Prestations payées, widget: number, value_type: int, min: 1 }
+          - { name: coupesOffertes, label: Prestations offertes, widget: number, value_type: int, min: 0 }
+          - { name: prixCoupe, label: "Prix d'une prestation (le prix du Pass = payées × ce prix)", widget: number, value_type: int, min: 0 }
+          - { name: quota, label: Nombre de Pass en vente, widget: number, value_type: int, min: 1 }
+          - { name: venteJusquau, label: "En vente jusqu'au (texte)", widget: string }
+          - { name: valableJusquau, label: "Valable jusqu'au (texte)", widget: string }
+          - { name: paiementEnLigneDisponible, label: Paiement en ligne disponible, widget: boolean, default: false }
+          - { name: whatsapp, label: "Numéro WhatsApp (format 33…, sans +)", widget: string, pattern: ["^33[0-9]{9}$", "Format attendu : 33 suivi de 9 chiffres"] }
+      - name: avis
+        label: Avis clients
+        file: frontend/src/content/avis.json
+        format: json
+        fields:
+          - { name: note_google, label: "Note Google (ex. : 4,9)", widget: string }
+          - { name: nombre_avis_google, label: Nombre d'avis Google, widget: number, value_type: int, min: 0 }
+          - { name: date_releve, label: "Relevé le (texte)", widget: string }
+          - name: page_avis
+            label: Avis de la page Avis
+            label_singular: avis
+            widget: list
+            summary: "{{fields.auteur}}"
+            fields:
+              - { name: auteur, label: "Auteur (prénom + initiale)", widget: string }
+              - { name: texte, label: "Texte (recopié à l'identique depuis Google)", widget: text }
+              - { name: note, label: Note, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: service, label: Mention, widget: string, default: "Avis Google" }
+          - name: accueil
+            label: Avis de la page d'accueil
+            label_singular: avis
+            widget: list
+            summary: "{{fields.auteur}}"
+            fields:
+              - { name: auteur, label: "Auteur (prénom + initiale)", widget: string }
+              - { name: texte, label: "Texte (recopié à l'identique depuis Google)", widget: text }
+              - { name: note, label: Note, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: local_guide, label: Local Guide Google, widget: boolean, default: false }

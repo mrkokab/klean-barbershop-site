@@ -7,16 +7,12 @@ import { trackPageView } from "../utils/analytics";
 
 import { BOOKING_URL } from "../config/booking";
 
+import avis from "../content/avis.json";
+
 const GOOGLE_AVIS_URL = "https://g.page/r/CTpWVXPdt-sVEAE/review";
 
-// Avis réels recopiés de la fiche Google du salon le 19 décembre 2026 (prénom + initiale).
-const reviews = [
-  { id: 1, text: "Très professionnel, je recommande fortement très bon coiffeur et beau salon avec un accueil chaleureux !!", author: "Christy", rating: 5, service: "Avis Google" },
-  { id: 2, text: "J'ai eu une très belle expérience dans ce salon, je recommande fortement. Le patron explique concrètement ce qui va et ce qui ne va pas, de très bon conseil. Je recommande à 100 %.", author: "Matias F.", rating: 5, service: "Avis Google" },
-  { id: 3, text: "Excellente expérience dans ce salon de coiffure avec Kokab ! Très à l'écoute de mes attentes, il fait preuve d'un grand professionnalisme, de beaucoup de rigueur et d'une grande exigence personnelle pour offrir le meilleur résultat possible…", author: "Noah B.", rating: 5, service: "Avis Google" },
-  { id: 4, text: "Très bonne expérience. Patron agréable avec un beau parcours. Un bon moment tout en se faisant coiffer…", author: "Alan G.", rating: 5, service: "Avis Google" },
-  { id: 5, text: "Très accueillant et chaleureux ! La prestation que j'ai prise a été très bien réalisée, je reviendrai. Je recommande vivement ce salon.", author: "Joella N.", rating: 5, service: "Coupe sur mesure · Avis Google" },
-];
+// Avis réels recopiés de la fiche Google (src/content/avis.json, modifiable depuis le back-office).
+const reviews = avis.page_avis.map((r, i) => ({ id: i + 1, text: r.texte, author: r.auteur, rating: r.note, service: r.service }));
 
 const Reviews = () => {
   useEffect(() => {
@@ -67,8 +63,8 @@ const Reviews = () => {
         <div className="section-container py-16">
           <div className="grid grid-cols-2 gap-8 text-center max-w-xl mx-auto">
             {[
-              { value: "4,9", label: "Note Google" },
-              { value: "72", label: "Avis Google (déc. 2026)" }
+              { value: avis.note_google, label: "Note Google" },
+              { value: String(avis.nombre_avis_google), label: `Avis Google (${avis.date_releve})` }
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

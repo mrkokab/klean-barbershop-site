@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Crown, MessageCircle, Banknote, Landmark, CreditCard, Users, CalendarClock, Phone } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import { trackPageView } from "../utils/analytics";
+import { prixDe, ABONNEMENT_MEMBRE } from "../config/tarifs";
 import { PASS, lienWhatsApp } from "../config/pass";
 
 const fadeInUp = {
@@ -134,9 +135,9 @@ const Pass = () => {
           <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
             Membre KLEAN
           </h2>
-          <p className="font-elegant italic font-light text-2xl text-gold-400 mb-8">6 € par mois, le tarif membre toute l'année.</p>
+          <p className="font-elegant italic font-light text-2xl text-gold-400 mb-8">{ABONNEMENT_MEMBRE}, le tarif membre toute l'année.</p>
           <div className="grid sm:grid-cols-3 gap-6 mb-8">
-            {[["Coupe", 31, 25], ["Coupe + barbe courte", 46, 40], ["Taille de barbe longue", 36, 30]].map(([nom, std, mbr]) => (
+            {[["Coupe", "Coupe"], ["Coupe + barbe courte", "Coupe + taille de barbe courte"], ["Taille de barbe longue", "Taille et traçage de barbe longue"]].map(([nom, cle]) => [nom, prixDe(cle)]).filter(([, l]) => l).map(([nom, { standard: std, membre: mbr }]) => (
               <div key={nom} className="service-price-card">
                 <p className="text-neutral-300 mb-3">{nom}</p>
                 <p><span className="text-neutral-500 line-through mr-3">{std}</span><span className="font-cinzel font-bold text-3xl text-gold-400">{mbr}</span></p>

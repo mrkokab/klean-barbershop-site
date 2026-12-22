@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BOOKING_URL } from "../config/booking";
 import MonogrammeKK from "./MonogrammeKK";
 import { PASS } from "../config/pass";
-import { grilles, majorations, homeService, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE } from "../config/tarifs";
+import { grilles, majorations, homeService, prixDe, ABONNEMENT_MEMBRE, TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE } from "../config/tarifs";
 
 // Carte des prix « pliée en 4 » : papier beige, encre noire, accents or. Prix sans symbole (mention TTC en euros en pied de carte).
 const VOLETS = ["Bienvenue", "Home Service & Klub", "Pass annuel", "Tarifs", "Étudiants & enfants"];
@@ -69,13 +69,14 @@ const VoletHomeClub = () => (
     </div>
     <div>
       <Rubrique titre="Le Klub" sous="abonnement mensuel">
-        <Ligne nom="Abonnement membre" detail="Tarif membre sur coupes, barbes et formules" a="6" />
+        <Ligne nom="Abonnement membre" detail="Tarif membre sur coupes, barbes et formules" a={String(ABONNEMENT_MEMBRE).replace(/[^0-9,.]/g, "") || ABONNEMENT_MEMBRE} />
         <li className="text-[11px] text-neutral-500 italic pb-2">par mois</li>
       </Rubrique>
       <Rubrique titre="Exemples" cols={["Std", "Mbr"]}>
-        <Ligne nom="Coupe" a={31} b={25} />
-        <Ligne nom="Coupe + barbe courte" a={46} b={40} />
-        <Ligne nom="Structure ciseaux" a={51} b={45} />
+        {[["Coupe", "Coupe"], ["Coupe + barbe courte", "Coupe + taille de barbe courte"], ["Structure ciseaux", "Structure ciseaux"]].map(([label, nom]) => {
+          const l = prixDe(nom);
+          return l ? <Ligne key={nom} nom={label} a={l.standard} b={l.membre} /> : null;
+        })}
       </Rubrique>
     </div>
   </div>
@@ -97,7 +98,7 @@ const VoletPass = () => (
 
 const VoletTarifs = ({ groupe }) => (
   <div className="sm:columns-2 gap-x-10">
-    {grilles.filter((g) => (groupe === "jeunes") === Boolean(g.sansMembre && g.sousTitre)).map((g) => {
+    {grilles.filter((g) => (groupe === "jeunes") === g.jeunes).map((g) => {
       const cols = g.sansMembre ? null : (g.colonnes ? ["Tond.", "Trad."] : ["Std", "Mbr"]);
       return (
         <Rubrique key={g.titre} titre={g.titre} sous={g.sousTitre} cols={cols}>

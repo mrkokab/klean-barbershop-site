@@ -1,0 +1,69 @@
+{
+  "note_google": "4,9",
+  "nombre_avis_google": 72,
+  "date_releve": "19 décembre 2026",
+  "page_avis": [
+    {
+      "auteur": "Christy",
+      "texte": "Très professionnel, je recommande fortement très bon coiffeur et beau salon avec un accueil chaleureux !!",
+      "note": 5,
+      "service": "Avis Google"
+    },
+    {
+      "auteur": "Matias F.",
+      "texte": "J'ai eu une très belle expérience dans ce salon, je recommande fortement. Le patron explique concrètement ce qui va et ce qui ne va pas, de très bon conseil. Je recommande à 100 %.",
+      "note": 5,
+      "service": "Avis Google"
+    },
+    {
+      "auteur": "Noah B.",
+      "texte": "Excellente expérience dans ce salon de coiffure avec Kokab ! Très à l'écoute de mes attentes, il fait preuve d'un grand professionnalisme, de beaucoup de rigueur et d'une grande exigence personnelle pour offrir le meilleur résultat possible…",
+      "note": 5,
+      "service": "Avis Google"
+    },
+    {
+      "auteur": "Alan G.",
+      "texte": "Très bonne expérience. Patron agréable avec un beau parcours. Un bon moment tout en se faisant coiffer…",
+      "note": 5,
+      "service": "Avis Google"
+    },
+    {
+      "auteur": "Joella N.",
+      "texte": "Très accueillant et chaleureux ! La prestation que j'ai prise a été très bien réalisée, je reviendrai. Je recommande vivement ce salon.",
+      "note": 5,
+      "service": "Coupe sur mesure · Avis Google"
+    }
+  ],
+  "accueil": [
+    {
+      "auteur": "Aurélien L.",
+      "texte": "Super salon ! Toujours très bien accueilli, ambiance agréable et résultat au top à chaque fois. Je ressors toujours satisfait. Je recommande sans hésiter !",
+      "note": 5,
+      "local_guide": false
+    },
+    {
+      "auteur": "Michaël T.",
+      "texte": "Un accueil sympathique. Très satisfait de la prestation. Il prend le temps avec ses clients, ses gestes sont précis. De très bons produits utilisés. J'y reviendrais sans hésiter.",
+      "note": 5,
+      "local_guide": true
+    },
+    {
+      "auteur": "Beatrice S.",
+      "texte": "Très professionnel et il prend son temps avec le client. C'est très agréable ce genre de prestation dans le coin. Faut continuer on reviendra !",
+      "note": 5,
+      "local_guide": true
+    },
+    {
+      "auteur": "Swody H.",
+      "texte": "J'ai pas pour habitude de mettre des avis mais obligé de donner de la force à cet établissement, deuxième fois que je vais là-bas et je ressors une fois de plus avec une coupe parfaite, vous pouvez y aller les yeux fermés, le barber est à l'écoute, soigneux et vraiment professionnel. +1 aussi pour l'ambiance, il échange avec vous durant toute la presta, ce qui est assez rare et tout ça pour des prix vraiment abordables.",
+      "note": 5,
+      "local_guide": false
+    },
+    {
+      "auteur": "Mahfoud B.",
+      "texte": "Enfin depuis le temps que je rêvais qu'un bon barber shop s'installe sur la place. Très bon accueil dégradé réalisé à la perfection. Le salon est propre on s'y sent bien tout de suite facilité pour la prise de rendez-vous et facilité pour se garer bref 5 étoiles je recommande.",
+      "note": 5,
+      "local_guide": false
+    }
+  ]
+}
