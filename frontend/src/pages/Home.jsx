@@ -9,7 +9,8 @@ import {
   Star,
   Clock,
   MapPin,
-  Instagram
+  Instagram,
+  Crown
 } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton from "../components/BookButton";
@@ -115,7 +116,7 @@ const Home = () => {
       </section>
 
       {/* ==================== OPENING HOURS SECTION ==================== */}
-      <section data-testid="hours-section" className="py-16 md:py-20 bg-charcoal border-y border-white/5">
+      <section data-testid="hours-section" className="py-16 md:py-20 border-y border-gold-500/20" style={{ background: "linear-gradient(180deg, #3A3127 0%, #2B241C 100%)" }}>
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -127,7 +128,7 @@ const Home = () => {
             <div className="text-center mb-10">
               <div className="flex items-center justify-center gap-3 mb-4">
                 <Clock size={24} className="text-gold-500" />
-                <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide">
+                <h2 className="font-decorative font-bold text-2xl md:text-3xl text-beige-100 uppercase tracking-wide">
                   Horaires du salon
                 </h2>
               </div>
@@ -136,8 +137,8 @@ const Home = () => {
 
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
               {[
-                { day: "Lundi", hours: "13:00–20:00" },
-                { day: "Mardi", hours: "10:00–20:00" },
+                { day: "Lundi", hours: "13:00–20:00", klub: true },
+                { day: "Mardi", hours: "10:00–20:00", klub: true },
                 { day: "Mercredi", hours: "10:00–20:00" },
                 { day: "Jeudi", hours: "10:00–20:00" },
                 { day: "Vendredi", hours: "10:00–20:00" },
@@ -150,10 +151,15 @@ const Home = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-white/[0.02] border border-white/5 p-4 text-center hover:border-gold-500/30 transition-colors"
+                  className={`p-4 text-center transition-colors ${item.klub ? "bg-black/40 border border-gold-500/60" : "bg-black/20 border border-beige-200/10 hover:border-gold-500/40"}`}
                 >
                   <span className="block text-gold-400 font-semibold text-sm mb-1">{item.day}</span>
-                  <span className="block text-neutral-400 text-sm">{item.hours}</span>
+                  <span className="block text-beige-200/80 text-sm whitespace-nowrap">{item.hours}</span>
+                  {item.klub && (
+                    <span className="mt-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.15em] text-gold-400">
+                      <Crown size={11} /> Membres du Klub
+                    </span>
+                  )}
                 </motion.div>
               ))}
             </div>
@@ -165,8 +171,25 @@ const Home = () => {
               transition={{ delay: 0.4 }}
               className="text-center mt-8 text-gold-400 font-elegant text-lg italic"
             >
-              Avec & sans rendez-vous
+              Avec & sans rendez-vous · lundi et mardi réservés aux membres du KLUB of KLEAN
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 }}
+              data-testid="hours-klub-cta"
+              className="mt-8 text-center"
+            >
+              <p className="text-beige-100 mb-3">Vous souhaitez profiter de cet avantage ?</p>
+              <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                <Link to="/pass#klub" className="text-[12px] uppercase tracking-[0.25em] text-gold-400 border-b border-gold-500/70 pb-1 hover:text-white hover:border-white transition-colors">
+                  Devenez membre dès maintenant — cliquez ici
+                </Link>
+                <span className="text-beige-200/60 text-xs italic">Disponible à partir du 1er janvier 2027</span>
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </section>
