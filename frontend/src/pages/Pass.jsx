@@ -17,6 +17,11 @@ const messageWhatsApp = `Bonjour KLEAN, je souhaite réserver mon ${PASS.nom} ($
 const Pass = () => {
   useEffect(() => {
     trackPageView("pass");
+    // Lien direct vers l'abonnement (ex. /pass#klub depuis les horaires de l'accueil)
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+    }
   }, []);
 
   const avantages = [
@@ -129,9 +134,9 @@ const Pass = () => {
       </section>
 
       {/* Abonnement mensuel — contenu repris des affiches tarifaires (tarif membre 6 €/mois) */}
-      <section className="section-spacing bg-charcoal">
+      <section id="klub" className="section-spacing bg-charcoal scroll-mt-24">
         <div className="section-container max-w-4xl">
-          <span className="premium-label mb-6 block">Abonnement mensuel</span>
+          <span className="premium-label mb-6 block">Abonnement mensuel · disponible à partir du 1er janvier 2027</span>
           <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
             Membre KLEAN
           </h2>
