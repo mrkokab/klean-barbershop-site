@@ -17,8 +17,8 @@ const hours = [
   { day: "Mardi", hours: "10h – 20h" },
   { day: "Mercredi", hours: "10h – 20h" },
   { day: "Jeudi", hours: "10h – 20h" },
-  { day: "Vendredi", hours: "10h – 21h" },
-  { day: "Samedi", hours: "10h – 21h" },
+  { day: "Vendredi", hours: "10h – 20h" },
+  { day: "Samedi", hours: "10h – 20h" },
   { day: "Dimanche", hours: "13h – 19h" }
 ];
 
