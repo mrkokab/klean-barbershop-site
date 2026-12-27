@@ -57,6 +57,12 @@ export const seoConfig = {
       description: "Toutes les réponses à vos questions sur KLEAN Barbershop : tarifs, horaires, prestations tresses et locks, réservation à Tigery (91).",
       keywords: "FAQ barbier Tigery, questions barbershop Essonne, horaires coiffeur Tigery"
     },
+    legal: {
+      path: "/mentions-legales",
+      title: "Mentions légales | KLEAN Barbershop Tigery",
+      description: "Éditeur, hébergeur et données personnelles du site KLEAN Barbershop.",
+      keywords: ""
+    },
     notFound: {
       path: null,
       title: "Page introuvable | KLEAN Barbershop Tigery",
@@ -96,8 +102,8 @@ export const seoConfig = {
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "10:00", "closes": "20:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "20:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "20:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "21:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "21:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "10:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "20:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "19:00" }
     ],
     "priceRange": "€€"

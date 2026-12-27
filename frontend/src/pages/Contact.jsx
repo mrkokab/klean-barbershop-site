@@ -5,6 +5,7 @@ import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
 import { sectionImages, KLEAN_IMAGES } from "../config/images";
+import { horaires } from "../config/horaires";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -12,15 +13,7 @@ const fadeInUp = {
   transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }
 };
 
-const hours = [
-  { day: "Lundi", hours: "13h – 20h" },
-  { day: "Mardi", hours: "10h – 20h" },
-  { day: "Mercredi", hours: "10h – 20h" },
-  { day: "Jeudi", hours: "10h – 20h" },
-  { day: "Vendredi", hours: "10h – 21h" },
-  { day: "Samedi", hours: "10h – 21h" },
-  { day: "Dimanche", hours: "13h – 19h" }
-];
+const hours = horaires;
 
 const Contact = () => {
   useEffect(() => {
