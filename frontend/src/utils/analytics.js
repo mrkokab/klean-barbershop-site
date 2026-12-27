@@ -51,9 +51,6 @@ export const trackPageView = (pageName) => {
   }
   
   saveAnalyticsData(data);
-  
-  // Console log for debugging (can be removed in production)
-  console.log(`📊 Analytics: Page view - ${pageName}`);
 };
 
 // Track booking button click
@@ -69,8 +66,6 @@ export const trackBookingClick = (source) => {
   });
   
   saveAnalyticsData(data);
-  
-  console.log(`📊 Analytics: Booking click from - ${source}`);
 };
 
 // Track custom event
@@ -85,8 +80,6 @@ export const trackEvent = (eventName, eventData = {}) => {
   });
   
   saveAnalyticsData(data);
-  
-  console.log(`📊 Analytics: Custom event - ${eventName}`, eventData);
 };
 
 // Get analytics summary
