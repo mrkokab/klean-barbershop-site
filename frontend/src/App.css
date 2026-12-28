@@ -37,6 +37,11 @@
   }
 }
 
+/* Les animations d'entrée ne doivent pas faire glisser la page sur le côté */
+main {
+  overflow-x: clip;
+}
+
 /* ===== ANIMATIONS ===== */
 @keyframes fade-in-up {
   from {

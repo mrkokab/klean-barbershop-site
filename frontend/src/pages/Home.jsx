@@ -61,12 +61,12 @@ const Home = () => {
           <div className="absolute inset-0 hero-overlay" />
         </div>
 
-        <div className="relative z-10 section-container w-full pt-32 pb-10 md:pb-16">
+        <div className="relative z-10 section-container w-full pt-32 pb-8 md:pb-16">
           <motion.div
             initial="initial"
             animate="animate"
             variants={staggerContainer}
-            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-16"
+            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-16"
           >
             <div className="text-left">
               <motion.p variants={fadeInUp} className="text-[11px] md:text-xs uppercase tracking-[0.22em] text-gold-400 font-medium mb-4">
@@ -74,15 +74,15 @@ const Home = () => {
               </motion.p>
               <motion.h1
                 variants={fadeInUp}
-                className="font-cinzel font-bold text-[4.25rem] sm:text-8xl lg:text-9xl text-white uppercase tracking-[0.04em] leading-[0.95] -ml-1"
+                className="font-cinzel font-bold text-6xl min-[380px]:text-[4.25rem] sm:text-8xl lg:text-9xl text-white uppercase tracking-[0.04em] leading-[0.95] -ml-1"
               >
                 KLEAN
               </motion.h1>
-              <motion.p variants={fadeInUp} className="font-elegant text-[1.7rem] md:text-4xl text-gold-400 italic mt-3">
+              <motion.p variants={fadeInUp} className="font-elegant text-2xl min-[380px]:text-[1.7rem] md:text-4xl text-gold-400 italic mt-2 md:mt-3">
                 Wear your crown & Stay Klean
               </motion.p>
-              <motion.p variants={fadeInUp} className="text-[#F4EFE4] text-base md:text-lg max-w-[19rem] md:max-w-md mt-4 leading-relaxed">
-                Salon de coiffure Barbier, Afro & VIP HomeService. Avec & sans rendez-vous
+              <motion.p variants={fadeInUp} className="text-[#F4EFE4] text-base md:text-lg max-w-[20rem] md:max-w-md mt-3 leading-relaxed">
+                Salon de coiffure Barbier, Afro & VIP HomeService. Avec & sans <span className="whitespace-nowrap">rendez-vous</span>
               </motion.p>
             </div>
 
