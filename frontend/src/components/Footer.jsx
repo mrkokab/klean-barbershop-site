@@ -3,6 +3,8 @@ import { MapPin, Phone, Instagram, Clock, ArrowRight } from "lucide-react";
 import { KLEAN_IMAGES } from "../config/images";
 
 import { BOOKING_URL } from "../config/booking";
+import { COMPTE, INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
+import IconeTikTok from "./IconeTikTok";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -35,16 +37,16 @@ const Footer = () => {
               tresses et locks dans un cadre élégant.
             </p>
             
-            <a
-              href="https://instagram.com/klean.barbershop_braids"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="footer-instagram"
-              className="inline-flex items-center gap-3 text-gold-400 hover:text-gold-300 transition-colors group"
-            >
-              <Instagram size={20} />
-              <span className="text-sm group-hover:underline">@klean.barbershop_braids</span>
-            </a>
+            <div className="flex flex-col items-start gap-4">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-instagram" aria-label={`Instagram ${COMPTE}`} className="inline-flex items-center gap-3 text-gold-400 hover:text-gold-300 transition-colors group">
+                <Instagram size={20} />
+                <span className="text-sm group-hover:underline">{COMPTE}</span>
+              </a>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" data-testid="footer-tiktok" aria-label={`TikTok ${COMPTE}`} className="inline-flex items-center gap-3 text-gold-400 hover:text-gold-300 transition-colors group">
+                <IconeTikTok size={20} />
+                <span className="text-sm group-hover:underline">{COMPTE}</span>
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -86,8 +88,8 @@ const Footer = () => {
                 { day: "Mardi", hours: "10h – 20h" },
                 { day: "Mercredi", hours: "10h – 20h" },
                 { day: "Jeudi", hours: "10h – 20h" },
-                { day: "Vendredi", hours: "10h – 21h" },
-                { day: "Samedi", hours: "10h – 21h" },
+                { day: "Vendredi", hours: "10h – 20h" },
+                { day: "Samedi", hours: "10h – 20h" },
                 { day: "Dimanche", hours: "13h – 19h" },
               ].map((item) => (
                 <li key={item.day} className="flex justify-between text-neutral-500">
