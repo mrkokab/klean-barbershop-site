@@ -5,6 +5,7 @@ import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { trackPageView } from "../utils/analytics";
 import CarteKlub from "../components/CarteKlub";
+import { TELEPHONE_LIEN } from "../config/contact";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -133,7 +134,7 @@ const Services = () => {
                 <ArrowRight size={18} />
               </a>
               <a
-                href="tel:+33699393917"
+                href={TELEPHONE_LIEN}
                 className="btn-secondary inline-flex items-center justify-center gap-3"
               >
                 <span>Appeler le salon</span>

@@ -13,6 +13,7 @@ import {
 } from "../components/ui/accordion";
 
 import { BOOKING_URL } from "../config/booking";
+import { TELEPHONE_LIEN } from "../config/contact";
 
 const faqs = [
   { question: "Faut-il prendre rendez-vous ?", answer: "Oui, nous vous recommandons de réserver votre créneau en ligne sur Planity, notre système de réservation. Cela vous garantit un temps d'attente minimal et une prise en charge rapide. Vous pouvez aussi nous appeler pour réserver." },
@@ -118,7 +119,7 @@ const FAQ = () => {
                 N'hésitez pas à nous contacter par téléphone ou à passer directement au salon.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a href="tel:+33699393917" className="btn-secondary inline-flex items-center justify-center">
+                <a href={TELEPHONE_LIEN} className="btn-secondary inline-flex items-center justify-center">
                   Appeler le salon
                 </a>
                 <a

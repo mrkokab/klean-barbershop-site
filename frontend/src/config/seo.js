@@ -66,7 +66,7 @@ export const seoConfig = {
     contact: {
       path: "/contact",
       title: "Contact & Réservation | KLEAN Barbershop - 11 Place du Plessis Saucourt Tigery",
-      description: "Réservez chez KLEAN Barbershop : 11 Place du Plessis Saucourt, 91250 Tigery. Tél: 06 99 39 39 17. Ouvert 7j/7. Barbier premium Essonne.",
+      description: "Réservez chez KLEAN Barbershop : 11 Place du Plessis Saucourt, 91250 Tigery. Tél: 09 62 49 68 36. Ouvert 7j/7. Barbier premium Essonne.",
       keywords: "adresse barbier Tigery, contact barbershop Essonne, réservation coiffeur homme 91250, horaires KLEAN"
     }
   },
@@ -78,7 +78,7 @@ export const seoConfig = {
     "name": "KLEAN Barbershop",
     "image": "https://www.kleanbarbershop.fr/KleanLogoNoir.jpg",
     "url": "https://www.kleanbarbershop.fr",
-    "telephone": "+33699393917",
+    "telephone": "+33962496836",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "11 Place du Plessis Saucourt",
