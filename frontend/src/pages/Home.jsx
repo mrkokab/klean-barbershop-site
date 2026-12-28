@@ -17,6 +17,8 @@ import BookButton from "../components/BookButton";
 import GoogleReviewsWidget from "../components/GoogleReviewsWidget";
 import { trackPageView } from "../utils/analytics";
 import { TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, prixDe } from "../config/tarifs";
+import { INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
+import IconeTikTok from "../components/IconeTikTok";
 import { heroImages, sectionImages, ambianceImages } from "../config/images";
 
 const fadeInUp = {
@@ -44,75 +46,51 @@ const Home = () => {
       <SEOHead page="home" />
       
       {/* ==================== HERO SECTION ==================== */}
-      <section 
+      {/* Lecture en zigzag : logo et menu, texte à gauche, puis le bouton en bas à droite */}
+      <section
         data-testid="hero-section"
-        className="hero-section relative min-h-screen flex items-center justify-center overflow-hidden"
+        className="hero-section relative min-h-screen flex items-end overflow-hidden"
       >
-        {/* Background Image */}
         <div className="absolute inset-0">
-          <img 
+          <img
             src={heroImages.main}
             alt="KLEAN Barbershop - Barbier Premium Tigery"
-            className="w-full h-full object-cover"
+            fetchPriority="high"
+            className="hero-photo w-full h-full object-cover"
           />
           <div className="absolute inset-0 hero-overlay" />
-          <div className="absolute inset-0 hero-vignette" />
         </div>
-        
-        {/* Content */}
-        <div className="relative z-10 section-container text-center px-6">
+
+        <div className="relative z-10 section-container w-full pt-32 pb-10 md:pb-16">
           <motion.div
             initial="initial"
             animate="animate"
             variants={staggerContainer}
-            className="max-w-4xl mx-auto"
+            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-16"
           >
-            {/* Premium Label */}
-            <motion.div variants={fadeInUp} className="mb-8">
-              <span className="premium-label">Barbershop Premium • Tigery (91)</span>
-            </motion.div>
-            
-            {/* Main Title */}
-            <motion.h1 
-              variants={fadeInUp}
-              className="font-cinzel font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white uppercase tracking-[0.12em] mb-4"
-            >
-              KLEAN
-            </motion.h1>
-            
-            {/* Elegant Subtitle */}
-            <motion.p 
-              variants={fadeInUp}
-              className="font-elegant text-2xl sm:text-3xl md:text-4xl text-gold-400 italic mb-8"
-            >
-              Wear your crown & Stay Klean
-            </motion.p>
-            
-            {/* Description */}
-            <motion.p 
-              variants={fadeInUp}
-              className="text-neutral-400 text-base md:text-lg max-w-xl mx-auto mb-12 leading-relaxed"
-            >
-              Salon de coiffure Barbier, Afro & VIP HomeService. Avec & sans rendez-vous
-            </motion.p>
-            
-            {/* CTA Button */}
-            <motion.div variants={fadeInUp}>
-              <BookButton source="hero">
-                Réserver un rendez-vous
-              </BookButton>
+            <div className="text-left">
+              <motion.p variants={fadeInUp} className="text-[11px] md:text-xs uppercase tracking-[0.22em] text-gold-400 font-medium mb-4">
+                Barbershop premium • Tigery (91)
+              </motion.p>
+              <motion.h1
+                variants={fadeInUp}
+                className="font-cinzel font-bold text-[4.25rem] sm:text-8xl lg:text-9xl text-white uppercase tracking-[0.04em] leading-[0.95] -ml-1"
+              >
+                KLEAN
+              </motion.h1>
+              <motion.p variants={fadeInUp} className="font-elegant text-[1.7rem] md:text-4xl text-gold-400 italic mt-3">
+                Wear your crown & Stay Klean
+              </motion.p>
+              <motion.p variants={fadeInUp} className="text-[#F4EFE4] text-base md:text-lg max-w-[19rem] md:max-w-md mt-4 leading-relaxed">
+                Salon de coiffure Barbier, Afro & VIP HomeService. Avec & sans rendez-vous
+              </motion.p>
+            </div>
+
+            <motion.div variants={fadeInUp} className="self-end shrink-0">
+              <BookButton source="hero" className="hero-cta">Prendre RDV</BookButton>
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Scroll Indicator */}
-        <div className="scroll-indicator hidden md:block">
-          <div className="scroll-indicator-line" />
-        </div>
-
-        {/* Decorative corners */}
-        <div className="absolute bottom-20 left-10 w-20 h-20 border-l border-b border-gold-500/20 hidden lg:block" />
-        <div className="absolute top-32 right-10 w-20 h-20 border-r border-t border-gold-500/20 hidden lg:block" />
       </section>
 
       {/* ==================== OPENING HOURS SECTION ==================== */}
@@ -489,25 +467,25 @@ const Home = () => {
             </div>
             
             <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide mb-4">
-              Voir nos coupes sur Instagram
+              Voir nos coupes en vidéo
             </h2>
             
             <div className="gold-divider mx-auto mb-8" />
             
             <p className="text-neutral-400 mb-8 leading-relaxed">
-              Découvrez nos dernières réalisations, dégradés, tresses et coiffures afro sur notre page Instagram.
+              Découvrez nos dernières réalisations, dégradés, tresses et coiffures afro sur Instagram et TikTok.
             </p>
             
-            <a
-              href="https://instagram.com/klean.barbershop_braids"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="instagram-cta-btn"
-              className="btn-secondary inline-flex items-center gap-3"
-            >
-              <Instagram size={18} />
-              <span>Voir sur Instagram</span>
-            </a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="instagram-cta-btn" className="btn-secondary inline-flex items-center justify-center gap-3">
+                <Instagram size={18} />
+                <span>Instagram</span>
+              </a>
+              <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" data-testid="tiktok-cta-btn" className="btn-secondary inline-flex items-center justify-center gap-3">
+                <IconeTikTok size={18} />
+                <span>TikTok</span>
+              </a>
+            </div>
           </motion.div>
         </div>
       </section>

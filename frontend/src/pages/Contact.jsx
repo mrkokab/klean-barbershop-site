@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Phone, Clock, Instagram, ExternalLink } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
+import { COMPTE, INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
+import IconeTikTok from "../components/IconeTikTok";
 import { trackPageView } from "../utils/analytics";
 import { sectionImages, KLEAN_IMAGES } from "../config/images";
 
@@ -112,26 +114,24 @@ const Contact = () => {
                   </a>
                 </div>
 
-                {/* Instagram */}
+                {/* Réseaux */}
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 bg-gold-500/10 flex items-center justify-center">
                       <Instagram className="w-6 h-6 text-gold-500" />
                     </div>
                     <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide">
-                      Instagram
+                      Réseaux
                     </h3>
                   </div>
-                  <a
-                    href="https://instagram.com/klean.barbershop_braids"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="contact-instagram-link"
-                    className="text-neutral-400 hover:text-gold-400 transition-colors inline-flex items-center gap-2"
-                  >
-                    @klean.barbershop_braids
-                    <ExternalLink size={16} />
-                  </a>
+                  <div className="flex flex-col items-start gap-4">
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="contact-instagram-link" className="text-neutral-400 hover:text-gold-400 transition-colors inline-flex items-center gap-3">
+                      <Instagram size={18} /> Instagram {COMPTE}
+                    </a>
+                    <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" data-testid="contact-tiktok-link" className="text-neutral-400 hover:text-gold-400 transition-colors inline-flex items-center gap-3">
+                      <IconeTikTok size={18} /> TikTok {COMPTE}
+                    </a>
+                  </div>
                 </div>
 
                 {/* Hours */}
@@ -221,8 +221,8 @@ const Contact = () => {
                 icon: Instagram,
                 title: "Suivez-nous",
                 desc: "Découvrez nos dernières réalisations",
-                action: "https://instagram.com/klean.barbershop_braids",
-                label: "@klean.barbershop_braids",
+                action: INSTAGRAM_URL,
+                label: COMPTE,
                 external: true
               },
               {
