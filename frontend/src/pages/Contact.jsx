@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin, Phone, Clock, Instagram, ExternalLink } from "lucide-react";
+import { MessageCircle, ArrowRight, MapPin, Phone, Clock, Instagram, ExternalLink } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton, { BOOKING_URL } from "../components/BookButton";
 import { COMPTE, INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
@@ -8,6 +8,9 @@ import IconeTikTok from "../components/IconeTikTok";
 import { trackPageView } from "../utils/analytics";
 import { sectionImages, KLEAN_IMAGES } from "../config/images";
 import { horaires } from "../config/horaires";
+import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
+import BadgeMembres from "../components/BadgeMembres";
+import { lienWhatsApp } from "../config/pass";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -99,11 +102,14 @@ const Contact = () => {
                     </h3>
                   </div>
                   <a
-                    href="tel:+33699393917"
+                    href={TELEPHONE_LIEN}
                     data-testid="contact-phone-link"
                     className="text-neutral-400 hover:text-gold-400 transition-colors text-xl"
                   >
-                    +33 6 99 39 39 17
+                    {TELEPHONE}
+                  </a>
+                  <a href={lienWhatsApp("Bonjour KLEAN, ")} target="_blank" rel="noopener noreferrer" data-testid="contact-whatsapp-link" className="mt-4 flex items-center gap-3 text-neutral-400 hover:text-gold-400 transition-colors">
+                    <MessageCircle size={18} /> Écrire sur WhatsApp
                   </a>
                 </div>
 
@@ -140,7 +146,7 @@ const Contact = () => {
                   <ul className="space-y-3">
                     {hours.map((item) => (
                       <li key={item.day} className="flex justify-between text-neutral-500 border-b border-white/5 pb-3">
-                        <span>{item.day}</span>
+                        <span className="flex items-center gap-3">{item.day}{item.klub && <BadgeMembres />}</span>
                         <span className="text-neutral-300">{item.hours}</span>
                       </li>
                     ))}
@@ -160,7 +166,7 @@ const Contact = () => {
                     <ArrowRight size={18} />
                   </a>
                   <a
-                    href="tel:+33699393917"
+                    href={TELEPHONE_LIEN}
                     data-testid="contact-call-btn"
                     className="btn-secondary inline-flex items-center justify-center"
                   >
@@ -207,8 +213,8 @@ const Contact = () => {
                 icon: Phone,
                 title: "Appelez-nous",
                 desc: "Pour toute question ou réservation",
-                action: "tel:+33699393917",
-                label: "+33 6 99 39 39 17"
+                action: TELEPHONE_LIEN,
+                label: TELEPHONE
               },
               {
                 icon: Instagram,

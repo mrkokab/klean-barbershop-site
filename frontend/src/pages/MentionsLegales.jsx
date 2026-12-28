@@ -1,3 +1,4 @@
+import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
 import SEOHead from "../components/SEOHead";
 
 const AFournir = ({ children }) => <mark className="bg-red-600 text-white px-2">À compléter : {children}</mark>;
@@ -17,7 +18,7 @@ const MentionsLegales = () => (
         <p>KLEAN Haircut &amp; Beauty, société par actions simplifiée unipersonnelle au capital de 1 000 €.</p>
         <p>SIREN 103 738 282, RCS Évry.</p>
         <p>Siège et salon : 11 Place du Plessis Saucourt, 91250 Tigery, France.</p>
-        <p>Téléphone : <a className="text-gold-400" href="tel:+33699393917">06 99 39 39 17</a>. E-mail : <a className="text-gold-400 break-all" href="mailto:kleanhaircutparis.contact@gmail.com">kleanhaircutparis.contact@gmail.com</a>.</p>
+        <p>Téléphone : <a className="text-gold-400" href={TELEPHONE_LIEN}>{TELEPHONE}</a>. E-mail : <a className="text-gold-400 break-all" href="mailto:kleanhaircutparis.contact@gmail.com">kleanhaircutparis.contact@gmail.com</a>.</p>
         <p>TVA intracommunautaire : <AFournir>numéro de TVA</AFournir></p>
         <p>Directeur de la publication : <AFournir>nom du président</AFournir></p>
       </Bloc>

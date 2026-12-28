@@ -6,6 +6,7 @@ import SEOHead from "../components/SEOHead";
 import { trackPageView } from "../utils/analytics";
 import { prixDe, ABONNEMENT_MEMBRE } from "../config/tarifs";
 import { PASS, lienWhatsApp } from "../config/pass";
+import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -64,9 +65,9 @@ const Pass = () => {
               <MessageCircle size={18} />
               <span>Réserver mon Pass sur WhatsApp</span>
             </a>
-            <a href="tel:+33699393917" className="mt-6 flex items-center gap-2 text-neutral-500 hover:text-gold-400 transition-colors text-sm">
+            <a href={TELEPHONE_LIEN} className="mt-6 flex items-center gap-2 text-neutral-500 hover:text-gold-400 transition-colors text-sm">
               <Phone size={16} />
-              <span>Ou par téléphone : 06 99 39 39 17</span>
+              <span>Ou par téléphone : {TELEPHONE}</span>
             </a>
           </motion.div>
         </div>
