@@ -57,6 +57,12 @@ export const seoConfig = {
       description: "Toutes les réponses à vos questions sur KLEAN Barbershop : tarifs, horaires, prestations tresses et locks, réservation à Tigery (91).",
       keywords: "FAQ barbier Tigery, questions barbershop Essonne, horaires coiffeur Tigery"
     },
+    klub: {
+      path: "/klub/conditions",
+      title: "Conditions du Klub of KLEAN | KLEAN Barbershop Tigery",
+      description: "Adhésion, tarif membre, lundis et mardis réservés, périodes ouvertes à tous et fermetures du salon KLEAN à Tigery.",
+      keywords: ""
+    },
     legal: {
       path: "/mentions-legales",
       title: "Mentions légales | KLEAN Barbershop Tigery",

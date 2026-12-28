@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
 import { KLEAN_IMAGES } from "../config/images";
 
 const coupes = [
@@ -42,7 +43,8 @@ const BandeCoupes = () => {
       </ul>
       <div className="section-container mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
         <Link to="/galerie" className="text-gold-400 underline underline-offset-8 decoration-gold-500/40">Toute la galerie</Link>
-        <a href="https://instagram.com/klean.barbershop_braids" target="_blank" rel="noopener noreferrer" className="text-gold-400 underline underline-offset-8 decoration-gold-500/40">Instagram</a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-gold-400 underline underline-offset-8 decoration-gold-500/40">Instagram</a>
+        <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="text-gold-400 underline underline-offset-8 decoration-gold-500/40">TikTok</a>
       </div>
     </section>
   );

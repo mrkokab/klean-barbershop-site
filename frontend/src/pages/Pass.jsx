@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, MessageCircle, Banknote, Landmark, CreditCard, Users, CalendarClock, Phone } from "lucide-react";
 import SEOHead from "../components/SEOHead";
@@ -136,7 +137,7 @@ const Pass = () => {
       {/* Abonnement mensuel — contenu repris des affiches tarifaires (tarif membre 6 €/mois) */}
       <section id="klub" className="section-spacing bg-charcoal scroll-mt-24">
         <div className="section-container max-w-4xl">
-          <span className="premium-label mb-6 block">Abonnement mensuel · disponible à partir du 1er janvier 2027</span>
+          <span className="premium-label mb-6 block">Abonnement mensuel · au salon à partir du dimanche 3 janvier 2027</span>
           <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
             Membre KLEAN
           </h2>
@@ -151,6 +152,10 @@ const Pass = () => {
           </div>
           <p className="text-neutral-400 leading-relaxed">
             Le tarif membre s'applique aux coupes, barbes et formules (voir la page Prestations). Les petites prestations, rasages et tarifs étudiants et enfants n'ont pas de tarif membre. Renseignez-vous au salon.
+          </p>
+          <p className="text-neutral-300 leading-relaxed mt-4">
+            Le lundi et le mardi sont réservés aux membres, sauf en période événementielle : les réservations sont alors ouvertes à tous.{" "}
+            <Link to="/klub/conditions" className="text-gold-400 underline underline-offset-4">Pour plus d'infos, cliquez ici</Link>.
           </p>
         </div>
       </section>

@@ -4,7 +4,8 @@ import { Crown } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import BookButton from "../components/BookButton";
 import GoogleReviewsWidget from "../components/GoogleReviewsWidget";
-import HeroLumiere from "../components/HeroLumiere";
+import HeroAccueil from "../components/HeroAccueil";
+import VideosTikTok from "../components/VideosTikTok";
 import ChoixStyle from "../components/ChoixStyle";
 import BandeCoupes from "../components/BandeCoupes";
 import ServiceDomicile from "../components/ServiceDomicile";
@@ -20,9 +21,10 @@ const Home = () => {
   return (
     <div data-testid="home-page" className="bg-obsidian">
       <SEOHead page="home" />
-      <HeroLumiere />
+      <HeroAccueil />
       <ChoixStyle />
       <BandeCoupes />
+      <VideosTikTok />
 
       {/* Le Klub : papier beige, comme la carte des prix */}
       <section data-testid="klub-section" className="relative overflow-hidden bg-[#EFE7D6] text-neutral-900">
@@ -31,12 +33,13 @@ const Home = () => {
           <div>
             <h2 className="font-decorative font-bold text-3xl md:text-5xl uppercase tracking-wide">Le Klub of KLEAN</h2>
             <p className="mt-6 text-lg text-neutral-700 max-w-xl leading-relaxed">
-              Le tarif membre sur les coupes, les barbes et les formules. Le lundi et le mardi, le salon n'est ouvert qu'aux membres.
+              Le tarif membre sur les coupes, les barbes et les formules. Le lundi et le mardi sont réservés aux membres, sauf en période événementielle : les réservations sont alors ouvertes à tous.
+              <Link to="/klub/conditions" className="block mt-3 text-[#7A5C12] underline underline-offset-4">Pour plus d'infos, cliquez ici</Link>
             </p>
           </div>
           <div className="lg:text-right">
             <p className="font-cinzel text-4xl text-[#7A5C12]">{ABONNEMENT_MEMBRE}</p>
-            <p className="text-neutral-600 text-sm mt-2">À partir du 1er janvier 2027, au salon.</p>
+            <p className="text-neutral-600 text-sm mt-2">À partir du dimanche 3 janvier 2027, au salon.</p>
             <Link to="/pass#klub" className="mt-8 inline-flex items-center justify-center bg-neutral-900 text-[#EFE7D6] px-8 py-4 text-sm uppercase tracking-[0.18em] hover:bg-[#7A5C12] transition-colors">Découvrir le Klub</Link>
           </div>
         </div>
