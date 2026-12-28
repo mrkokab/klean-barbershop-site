@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { KLEAN_IMAGES } from "../config/images";
 
 import { BOOKING_URL } from "../config/booking";
+import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
 
 // Menu court : l'accueil passe par le logo ; À propos et FAQ sont dans le pied de page et le menu mobile.
 const navLinks = [
@@ -176,8 +177,8 @@ const Navigation = () => {
                 </a>
                 
                 <div className="mt-8 text-center">
-                  <a href="tel:+33699393917" className="text-neutral-500 hover:text-gold-400 transition-colors text-sm">
-                    +33 6 99 39 39 17
+                  <a href={TELEPHONE_LIEN} className="text-neutral-500 hover:text-gold-400 transition-colors text-sm">
+                    {TELEPHONE}
                   </a>
                 </div>
               </motion.div>

@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Instagram, Clock, ArrowRight } from "lucide-react";
+import { MessageCircle, MapPin, Phone, Instagram, Clock, ArrowRight } from "lucide-react";
 import { KLEAN_IMAGES } from "../config/images";
 
 import { BOOKING_URL } from "../config/booking";
 import { COMPTE, INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
 import IconeTikTok from "./IconeTikTok";
+import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
+import BadgeMembres from "./BadgeMembres";
+import { lienWhatsApp } from "../config/pass";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -84,8 +87,8 @@ const Footer = () => {
             </h4>
             <ul className="space-y-3 text-sm">
               {[
-                { day: "Lundi", hours: "13h – 20h" },
-                { day: "Mardi", hours: "10h – 20h" },
+                { day: "Lundi", hours: "13h – 20h", klub: true },
+                { day: "Mardi", hours: "10h – 20h", klub: true },
                 { day: "Mercredi", hours: "10h – 20h" },
                 { day: "Jeudi", hours: "10h – 20h" },
                 { day: "Vendredi", hours: "10h – 20h" },
@@ -93,7 +96,7 @@ const Footer = () => {
                 { day: "Dimanche", hours: "13h – 19h" },
               ].map((item) => (
                 <li key={item.day} className="flex justify-between text-neutral-500">
-                  <span>{item.day}</span>
+                  <span className="flex items-center gap-3">{item.day}{item.klub && <BadgeMembres />}</span>
                   <span className="text-neutral-400">{item.hours}</span>
                 </li>
               ))}
@@ -122,12 +125,22 @@ const Footer = () => {
               </a>
               
               <a
-                href="tel:+33699393917"
+                href={TELEPHONE_LIEN}
                 data-testid="footer-phone"
                 className="flex items-center gap-4 text-neutral-500 hover:text-gold-400 transition-colors"
               >
                 <Phone size={18} className="text-gold-500" />
-                <span className="text-sm">+33 6 99 39 39 17</span>
+                <span className="text-sm">{TELEPHONE}</span>
+              </a>
+              <a
+                href={lienWhatsApp("Bonjour KLEAN, ")}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="footer-whatsapp"
+                className="flex items-center gap-4 text-neutral-500 hover:text-gold-400 transition-colors"
+              >
+                <MessageCircle size={18} className="text-gold-500" />
+                <span className="text-sm">Écrire sur WhatsApp</span>
               </a>
               
               <a
