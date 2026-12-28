@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, MapPin, ExternalLink } from "lucide-react";
+import { Star, ExternalLink } from "lucide-react";
 import avis from "../content/avis.json";
 
 // Google Reviews Widget - Vrais avis clients de Google Business
@@ -15,7 +15,7 @@ const GoogleReviewCard = ({ review, index }) => (
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: index * 0.1, duration: 0.5 }}
-    className="bg-white/[0.02] border border-white/5 p-6 hover:border-gold-500/20 transition-all duration-300"
+    className="bg-black/25 border border-beige-200/15 p-6 hover:border-gold-500/20 transition-all duration-300"
   >
     {/* Header */}
     <div className="flex items-start gap-4 mb-4">
@@ -26,7 +26,7 @@ const GoogleReviewCard = ({ review, index }) => (
       
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-white font-medium">{review.author}</span>
+          <span className="ton-titre font-medium">{review.author}</span>
           {review.isLocalGuide && (
             <span className="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full">
               Local Guide
@@ -54,7 +54,7 @@ const GoogleReviewCard = ({ review, index }) => (
     </div>
     
     {/* Review text */}
-    <p className="text-neutral-400 text-sm leading-relaxed">
+    <p className="ton-texte text-sm leading-relaxed">
       "{review.text}"
     </p>
   </motion.div>
@@ -65,23 +65,23 @@ const GoogleReviewsWidget = () => {
   const totalReviews = avis.nombre_avis_google;
 
   return (
-    <section data-testid="google-reviews-widget" className="section-spacing bg-charcoal">
+    <section data-testid="google-reviews-widget" className="ton-bronze py-20 md:py-28">
       <div className="section-container">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-12"
         >
           <span className="premium-label mb-6 block">Avis Google</span>
-          <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-6">
             Nos clients parlent de nous
           </h2>
-          <div className="gold-divider mx-auto mb-8" />
+          <div className="gold-divider mb-8" />
           
           {/* Rating summary */}
-          <div className="flex items-center justify-center gap-6 flex-wrap">
+          <div className="flex items-center gap-6 flex-wrap">
             <div className="flex items-center gap-2">
               <span className="text-4xl font-cinzel font-bold text-gold-400">{averageRating}</span>
               <div className="flex flex-col items-start">
@@ -90,7 +90,7 @@ const GoogleReviewsWidget = () => {
                     <Star key={i} size={16} className="fill-gold-500 text-gold-500" />
                   ))}
                 </div>
-                <span className="text-neutral-500 text-xs">{totalReviews} avis Google</span>
+                <span className="ton-texte text-xs">{totalReviews} avis Google</span>
               </div>
             </div>
           </div>
@@ -108,7 +108,7 @@ const GoogleReviewsWidget = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 text-center"
+          className="fin-zigzag mt-12"
         >
           <a
             href={GOOGLE_REVIEWS_URL}
@@ -128,20 +128,6 @@ const GoogleReviewsWidget = () => {
           </a>
         </motion.div>
 
-        {/* Location badge */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-8 text-center"
-        >
-          <div className="inline-flex items-center gap-3 bg-white/[0.02] border border-white/5 px-6 py-3">
-            <MapPin size={16} className="text-gold-500" />
-            <span className="text-neutral-400 text-sm">
-              KLEAN Barbershop • 11 Place du Plessis Saucourt, 91250 Tigery
-            </span>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

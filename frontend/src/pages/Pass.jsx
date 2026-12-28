@@ -137,7 +137,7 @@ const Pass = () => {
       {/* Abonnement mensuel — contenu repris des affiches tarifaires (tarif membre 6 €/mois) */}
       <section id="klub" className="section-spacing bg-charcoal scroll-mt-24">
         <div className="section-container max-w-4xl">
-          <span className="premium-label mb-6 block">Abonnement mensuel · disponible à partir du 1er janvier 2027</span>
+          <span className="premium-label mb-6 block">Abonnement mensuel · au salon à partir du dimanche 3 janvier 2027</span>
           <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
             Membre KLEAN
           </h2>
