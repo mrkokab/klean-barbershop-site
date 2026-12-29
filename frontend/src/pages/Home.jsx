@@ -20,6 +20,8 @@ import { TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, prixDe } from "../config/tarifs";
 import { INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
 import IconeTikTok from "../components/IconeTikTok";
 import { horairesGroupes } from "../config/horaires";
+import { klubOuvert } from "../config/dates";
+import SoireeUnAn from "../components/SoireeUnAn";
 import { heroImages, sectionImages, ambianceImages } from "../config/images";
 
 const fadeInUp = {
@@ -94,6 +96,8 @@ const Home = () => {
         </div>
       </section>
 
+      <SoireeUnAn />
+
       {/* ==================== OPENING HOURS SECTION ==================== */}
       <section data-testid="hours-section" className="ton-bronze py-16 md:py-24">
         <div className="section-container">
@@ -124,7 +128,7 @@ const Home = () => {
                   <span className="block ton-titre whitespace-nowrap lg:mt-1">{item.heures}</span>
                   {item.klub && (
                     <span className="mt-3 -mx-1 flex items-center gap-1 text-[11px] sm:text-xs text-gold-400 whitespace-nowrap">
-                      <Crown size={13} aria-hidden="true" /> Membres du Klub
+                      <Crown size={13} aria-hidden="true" /> {klubOuvert() ? "Membres du Klub" : "Klub dès le 3 janv."}
                     </span>
                   )}
                 </li>
@@ -135,16 +139,16 @@ const Home = () => {
             <div data-testid="hours-klub-cta" className="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
               <div className="max-w-xl">
                 <p className="font-elegant italic text-2xl md:text-3xl ton-accent leading-snug">
-                  Avec & sans rendez-vous. Lundi et mardi réservés aux membres du KLUB of KLEAN.
+                  Avec & sans rendez-vous. {klubOuvert() ? "Lundi et mardi réservés" : "À partir du 3 janvier, lundi et mardi réservés"} aux membres du KLUB of KLEAN.
                 </p>
-                <p className="ton-texte mt-4">Vous souhaitez profiter de cet avantage ?</p>
+                <p className="ton-texte mt-4">Vous souhaitez profiter de cet avantage ? <Link to="/klub/conditions" className="ton-accent underline underline-offset-4">Voir les conditions</Link></p>
               </div>
               <div className="self-end text-right shrink-0">
                 <Link to="/pass#klub" className="btn-book hero-cta inline-flex items-center gap-3">
                   <span>Devenir membre</span>
                   <ChevronRight size={18} aria-hidden="true" />
                 </Link>
-                <p className="ton-texte text-sm mt-3">À partir du dimanche 3 janvier 2027</p>
+                {!klubOuvert() && <p className="ton-texte text-sm mt-3">Ouverture le dimanche 3 janvier 2027</p>}
               </div>
             </div>
           </motion.div>

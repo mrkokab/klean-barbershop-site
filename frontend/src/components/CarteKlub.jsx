@@ -88,7 +88,7 @@ const VoletPass = () => (
     <h3 className="font-decorative text-3xl tracking-[0.15em] uppercase text-neutral-900">Pass annuel</h3>
     <p className="font-cinzel text-6xl text-gold-700 my-6">{PASS.prix}</p>
     <p className="text-neutral-800">{PASS.coupesTotal} prestations : {PASS.coupesPayees} réglées, {PASS.coupesOffertes} offertes</p>
-    <p className="text-[13px] text-neutral-600 mt-2">Coupe ou barbe courte · pour vous ou un proche</p>
+    <p className="text-[13px] text-neutral-600 mt-2">Pour la coupe ou la barbe courte · autres prestations sur la page du Pass</p>
     <p className="text-[13px] text-neutral-600">Valable jusqu'au {PASS.valableJusquau} · en vente jusqu'au {PASS.venteJusquau}</p>
     <Link to="/pass" className="mt-8 text-[11px] tracking-[0.3em] uppercase text-gold-700 border-b border-gold-700 pb-1 hover:text-neutral-900 hover:border-neutral-900 transition-colors">
       Découvrir le Pass
