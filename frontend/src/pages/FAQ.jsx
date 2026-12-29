@@ -22,7 +22,7 @@ const faqs = [
   { question: "Comment sont calculés les prix pour les coiffures afro ?", answer: "Les prix varient selon la longueur de vos cheveux, le style souhaité et le temps nécessaire. Nous vous invitons à nous contacter pour obtenir un devis personnalisé ou à venir au salon pour une consultation gratuite." },
   { question: "Proposez-vous des soins pour la barbe ?", answer: "Oui, nous offrons plusieurs prestations pour la barbe : taille simple, rasage traditionnel avec serviettes chaudes et huiles, ou rasage combiné tête + barbe. Chaque soin inclut des produits premium pour un résultat impeccable." },
   { question: "Où se situe le salon ?", answer: "Nous sommes situés au 11 Place du Plessis Saucourt, 91250 Tigery, France. Le salon est facilement accessible et dispose d'un parking à proximité." },
-  { question: "Quels sont vos horaires ?", answer: "Nous sommes ouverts : Lundi 13h-20h, Mardi à Samedi 10h-20h, Dimanche 13h-19h. Nous vous conseillons de réserver pour vous assurer de la disponibilité." },
+  { question: "Quels sont vos horaires ?", answer: "Nous sommes ouverts : lundi 13h-20h et mardi 10h-20h (membres du Klub, sauf périodes ouvertes à tous), mercredi à samedi 10h-20h, dimanche 13h-19h. De 20h à 22h, du mercredi au samedi, sur demande et avec majoration. Nous vous conseillons de réserver pour vous assurer de la disponibilité." },
   { question: "Quels modes de paiement acceptez-vous ?", answer: "Nous acceptons les paiements en espèces et par carte bancaire. Le paiement s'effectue sur place après la prestation." },
   { question: "Puis-je offrir une prestation en cadeau ?", answer: "Absolument ! Offrez l'expérience KLEAN à vos proches. Contactez-nous pour organiser un bon cadeau personnalisé, idéal pour toute occasion." }
 ];

@@ -3,6 +3,7 @@ import { MessageCircle, MapPin, Phone, Instagram, Clock, ArrowRight } from "luci
 import { KLEAN_IMAGES } from "../config/images";
 
 import { BOOKING_URL } from "../config/booking";
+import { horaires } from "../config/horaires";
 import { COMPTE, INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
 import IconeTikTok from "./IconeTikTok";
 import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
@@ -66,6 +67,7 @@ const Footer = () => {
                 { name: "Avis clients", path: "/avis" },
                 { name: "À propos", path: "/a-propos" },
                 { name: "FAQ", path: "/faq" },
+                { name: "Mentions légales", path: "/mentions-legales" },
               ].map((link) => (
                 <li key={link.path}>
                   <Link
@@ -86,15 +88,7 @@ const Footer = () => {
               Horaires
             </h4>
             <ul className="space-y-3 text-sm">
-              {[
-                { day: "Lundi", hours: "13h – 20h", klub: true },
-                { day: "Mardi", hours: "10h – 20h", klub: true },
-                { day: "Mercredi", hours: "10h – 20h" },
-                { day: "Jeudi", hours: "10h – 20h" },
-                { day: "Vendredi", hours: "10h – 20h" },
-                { day: "Samedi", hours: "10h – 20h" },
-                { day: "Dimanche", hours: "13h – 19h" },
-              ].map((item) => (
+              {horaires.map((item) => (
                 <li key={item.day} className="flex justify-between text-neutral-500">
                   <span className="flex items-center gap-3">{item.day}{item.klub && <BadgeMembres />}</span>
                   <span className="text-neutral-400">{item.hours}</span>

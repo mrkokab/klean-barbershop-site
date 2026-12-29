@@ -25,28 +25,28 @@ const KLEAN_IMAGES = {
   coiffeur: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/kn7fgtyr_coiffeur.png",
   
   // Intérieur du salon - Fauteuils et ring light
-  interieur: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/mg986bps_interieur.png",
+  interieur: "/images/salon/interieur.webp",
   
   // Contour précis - Hairline tondeuse
-  contour: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/p1ahpprq_contour.jpg",
+  contour: "/images/salon/contour.webp",
   
   // Façade du salon KLEAN avec enseigne
   facade: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/wc98jgcu_facade.jpg",
   
   // Dégradé classique - Coupe afro
-  degrade1: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/zhyaom9z_degrade1.jpg",
+  degrade1: "/images/salon/degrade1.webp",
   
   // Dégradé espagnol - Coupe texturée
-  degradeEspagnol: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/4ppi5fg5_degradeespagnol.jpg",
+  degradeEspagnol: "/images/salon/degradeespagnol.webp",
   
   // Tresses / Nattes avec dégradé
-  nattes1: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/aqf35940_nattes1.jpg",
+  nattes1: "/images/salon/nattes1.webp",
   
   // Taper fade - Coupe moderne
-  taper1: "https://customer-assets.emergentagent.com/job_barbershop-premium-1/artifacts/qom2w6om_taper1.jpg",
+  taper1: "/images/salon/taper1.webp",
   
   // Taper fade 2 - Coupe moderne
-  taper2: "https://customer-assets.emergentagent.com/job_fce9c548-9710-46e0-a4cc-cb239f3ab916/artifacts/hajoe9bg_taper2.jpg",
+  taper2: "/images/salon/taper2.webp",
   
   // Tondeuses professionnelles - Outils premium
   tondeuses: "https://customer-assets.emergentagent.com/job_fce9c548-9710-46e0-a4cc-cb239f3ab916/artifacts/xktno822_tondeuses.jpg",
