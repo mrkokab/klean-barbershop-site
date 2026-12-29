@@ -1,8 +1,10 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, MessageCircle, Banknote, Landmark, CreditCard, Users, CalendarClock, Phone } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import { trackPageView } from "../utils/analytics";
+import { klubOuvert } from "../config/dates";
 import { prixDe, ABONNEMENT_MEMBRE } from "../config/tarifs";
 import { PASS, lienWhatsApp } from "../config/pass";
 import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
@@ -15,6 +17,15 @@ const fadeInUp = {
 
 const messageWhatsApp = `Bonjour KLEAN, je souhaite réserver mon ${PASS.nom} (${PASS.coupesTotal} prestations – ${PASS.prix} €). Quand puis-je passer au salon pour le finaliser ?`;
 
+// Un Pass par prestation, comme sur le dépliant : 13 fois le tarif standard pour 15 passages.
+const passParPrestation = [
+  "Coupe", "Taille et traçage de barbe courte", "Coupe + bouc moustache", "Taille et traçage de barbe longue",
+  "Coupe + taille de barbe courte", "Tête rasée + taille de barbe courte", "Structure ciseaux",
+  "Coupe + taille de barbe longue", "Tête rasée + taille de barbe longue",
+  "Structure ciseaux + taille de barbe courte", "Structure ciseaux + taille de barbe longue",
+].map((nom) => ({ nom, standard: prixDe(nom)?.standard })).filter((l) => l.standard)
+  .map((l) => ({ ...l, valeur: l.standard * PASS.coupesTotal, prix: l.standard * PASS.coupesPayees }));
+
 const Pass = () => {
   useEffect(() => {
     trackPageView("pass");
@@ -26,7 +37,7 @@ const Pass = () => {
   }, []);
 
   const avantages = [
-    { icon: Crown, titre: `${PASS.coupesTotal} prestations`, texte: `${PASS.coupesPayees} payées au tarif de ${PASS.prixCoupe} € + ${PASS.coupesOffertes} offertes. Coupe ou taille de barbe courte ; autres prestations : vous payez la différence.` },
+    { icon: Crown, titre: `${PASS.coupesTotal} prestations`, texte: `${PASS.coupesPayees} payées + ${PASS.coupesOffertes} offertes. Prestation plus chère le jour venu : vous réglez la différence.` },
     { icon: Users, titre: "Pour vous ou un proche", texte: "Les coupes du Pass peuvent aussi profiter à un proche, y compris votre enfant." },
     { icon: CalendarClock, titre: "Valable un an", texte: `Utilisable jusqu'au ${PASS.valableJusquau}.` },
   ];
@@ -47,12 +58,13 @@ const Pass = () => {
             </h1>
             <div className="flex items-baseline gap-4 mb-6">
               <span className="font-cinzel font-bold text-6xl text-gold-400">{PASS.prix}€</span>
-              <span className="text-neutral-500 uppercase tracking-wider">{PASS.coupesTotal} prestations</span>
+              <span className="text-neutral-400 uppercase tracking-wider">{PASS.coupesTotal} coupes</span>
             </div>
             <div className="gold-divider mb-8" />
             <p className="text-neutral-400 text-lg leading-relaxed mb-10">
               {PASS.coupesPayees} payées + {PASS.coupesOffertes} offertes, à utiliser toute l'année.
-              En vente jusqu'au {PASS.venteJusquau} seulement.
+              En vente jusqu'au {PASS.venteJusquau} seulement.{" "}
+              <Link to="/pass/conditions" className="text-gold-400 underline underline-offset-4">Voir les conditions de vente</Link>
             </p>
             <a
               href={lienWhatsApp(messageWhatsApp)}
@@ -92,6 +104,32 @@ const Pass = () => {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section data-testid="pass-prestations" className="section-spacing bg-obsidian !pb-0">
+        <div className="section-container max-w-3xl">
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">Votre Pass, selon votre prestation</h2>
+          <p className="text-neutral-400 mb-8">Choisissez celle que vous faites le plus souvent.</p>
+          <table className="w-full text-left">
+            <thead>
+              <tr className="text-neutral-400 text-sm border-b border-gold-500/40">
+                <th scope="col" className="font-medium py-3">Prestation</th>
+                <th scope="col" className="font-medium py-3 pl-4 text-right">Valeur</th>
+                <th scope="col" className="font-medium py-3 pl-4 text-right">Pass</th>
+              </tr>
+            </thead>
+            <tbody>
+              {passParPrestation.map((l) => (
+                <tr key={l.nom} className="border-b border-white/10">
+                  <th scope="row" className="font-normal text-neutral-200 py-4">{l.nom}</th>
+                  <td className="text-neutral-400 py-4 pl-4 text-right">{l.valeur}</td>
+                  <td className="font-cinzel font-bold text-xl text-gold-400 py-4 pl-4 text-right">{l.prix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-neutral-400 text-sm mt-4">En euros TTC. Valeur : {PASS.coupesTotal} passages au tarif standard. Pass : {PASS.coupesPayees} passages au tarif standard.</p>
         </div>
       </section>
 
@@ -137,7 +175,7 @@ const Pass = () => {
       {/* Abonnement mensuel — contenu repris des affiches tarifaires (tarif membre 6 €/mois) */}
       <section id="klub" className="section-spacing bg-charcoal scroll-mt-24">
         <div className="section-container max-w-4xl">
-          <span className="premium-label mb-6 block">Abonnement mensuel · disponible à partir du 1er janvier 2027</span>
+          <span className="premium-label mb-6 block">Abonnement mensuel{klubOuvert() ? "" : " · ouverture le dimanche 3 janvier 2027"}</span>
           <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-6">
             Membre KLEAN
           </h2>
@@ -152,6 +190,10 @@ const Pass = () => {
           </div>
           <p className="text-neutral-400 leading-relaxed">
             Le tarif membre s'applique aux coupes, barbes et formules (voir la page Prestations). Les petites prestations, rasages et tarifs étudiants et enfants n'ont pas de tarif membre. Renseignez-vous au salon.
+          </p>
+          <p className="text-neutral-300 leading-relaxed mt-4">
+            Le lundi et le mardi sont réservés aux membres à partir du 3 janvier 2027. 50 membres au maximum.{" "}
+            <Link to="/klub/conditions" className="text-gold-400 underline underline-offset-4">Voir les conditions du Klub</Link>
           </p>
         </div>
       </section>

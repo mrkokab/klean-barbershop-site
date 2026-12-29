@@ -9,6 +9,8 @@ import Reviews from "./pages/Reviews";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import Pass from "./pages/Pass";
+import ConditionsPass from "./pages/ConditionsPass";
+import ConditionsKlub from "./pages/ConditionsKlub";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
           <Route path="faq" element={<FAQ />} />
           <Route path="contact" element={<Contact />} />
           <Route path="pass" element={<Pass />} />
+          <Route path="pass/conditions" element={<ConditionsPass />} />
+          <Route path="klub/conditions" element={<ConditionsKlub />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

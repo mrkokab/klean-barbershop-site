@@ -188,3 +188,39 @@
     text-wrap: balance;
   }
 }
+
+/* ===== TONS DE L'ACCUEIL =====
+   Rythme : bronze, champagne, noir, puis on recommence. Chaque bloc change de fond,
+   et les textes suivent tout seuls grâce à ces variables. */
+.ton-bronze {
+  --titre: #F4EFE4; --texte: #DDD3BF; --accent: #E5C158;
+  background: linear-gradient(180deg, #4A3D2C 0%, #35291C 100%);
+}
+.ton-champagne {
+  --titre: #1B1510; --texte: #3F3426; --accent: #573D08;
+  background: linear-gradient(165deg, #F1E5CB 0%, #E2CDA0 60%, #D3B77C 100%);
+}
+.ton-noir {
+  --titre: #FFFFFF; --texte: #B8B3AA; --accent: #E5C158;
+  background: #080706;
+}
+.ton-titre { color: var(--titre); }
+.ton-texte { color: var(--texte); }
+.ton-accent, .ton-bronze .premium-label, .ton-noir .premium-label, .ton-champagne .premium-label { color: var(--accent); }
+.ton-champagne .ton-noir .ton-accent { color: #E5C158; }
+.ton-bronze .premium-label, .ton-noir .premium-label, .ton-champagne .premium-label { font-size: 12px; letter-spacing: 0.22em; }
+.ton-champagne .gold-divider { background: linear-gradient(90deg, #573D08, transparent); }
+.ton-noir .gold-divider, .ton-bronze .gold-divider { background: linear-gradient(90deg, #D4AF37, transparent); }
+
+/* Bouton posé sur le champagne : noir, pour qu'il saute aux yeux */
+.bouton-noir { background: #14100B !important; color: #F1E5CB !important; border: 0 !important; }
+@media (hover: hover) {
+  .bouton-noir:hover { background: #573D08 !important; color: #fff !important; }
+}
+
+@media (max-width: 640px) {
+  [data-testid="home-page"] .btn-secondary { letter-spacing: 0.1em; padding: 1rem 1.25rem; font-size: 0.875rem; }
+}
+
+/* Fin de lecture en zigzag : l'action se place à droite */
+.fin-zigzag { display: flex; justify-content: flex-end; }

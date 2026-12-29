@@ -30,8 +30,20 @@ export const seoConfig = {
     pass: {
       path: "/pass",
       title: "Pass annuel 15 prestations - 403 € | KLEAN Barbershop Tigery",
-      description: "Pass annuel KLEAN : 13 prestations payées + 2 offertes (403 €), valable un an, pour vous ou un proche. Réservez sur WhatsApp, finalisez au salon. Édition limitée.",
+      description: "Pass annuel KLEAN : 13 prestations payées + 2 offertes, dès 403 €. En vente au salon jusqu'au 31 janvier 2027, pour vous ou un proche. Réservez sur WhatsApp, finalisez au salon. Édition limitée.",
       keywords: "pass coupe Tigery, forfait barbier Essonne, carnet coupes KLEAN"
+    },
+    passConditions: {
+      path: "/pass/conditions",
+      title: "Conditions de vente du Pass annuel | KLEAN Barbershop Tigery",
+      description: "Prix, validité, utilisation et remboursement du Pass annuel KLEAN, en vente au salon de Tigery jusqu'au 31 janvier 2027.",
+      keywords: ""
+    },
+    klub: {
+      path: "/klub/conditions",
+      title: "Conditions du Klub of KLEAN | KLEAN Barbershop Tigery",
+      description: "Adhésion, tarif membre, lundis et mardis réservés et fermetures du salon KLEAN à Tigery.",
+      keywords: ""
     },
     gallery: {
       path: "/galerie",

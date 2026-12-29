@@ -8,6 +8,7 @@ import IconeTikTok from "../components/IconeTikTok";
 import { trackPageView } from "../utils/analytics";
 import { sectionImages, KLEAN_IMAGES } from "../config/images";
 import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
+import { horairesGroupes } from "../config/horaires";
 import BadgeMembres from "../components/BadgeMembres";
 import { lienWhatsApp } from "../config/pass";
 
@@ -16,16 +17,6 @@ const fadeInUp = {
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }
 };
-
-const hours = [
-  { day: "Lundi", hours: "13h – 20h", klub: true },
-  { day: "Mardi", hours: "10h – 20h", klub: true },
-  { day: "Mercredi", hours: "10h – 20h" },
-  { day: "Jeudi", hours: "10h – 20h" },
-  { day: "Vendredi", hours: "10h – 20h" },
-  { day: "Samedi", hours: "10h – 20h" },
-  { day: "Dimanche", hours: "13h – 19h" }
-];
 
 const Contact = () => {
   useEffect(() => {
@@ -151,10 +142,10 @@ const Contact = () => {
                     </h3>
                   </div>
                   <ul className="space-y-3">
-                    {hours.map((item) => (
-                      <li key={item.day} className="flex justify-between text-neutral-500 border-b border-white/5 pb-3">
-                        <span className="flex items-center gap-3">{item.day}{item.klub && <BadgeMembres />}</span>
-                        <span className="text-neutral-300">{item.hours}</span>
+                    {horairesGroupes.map((item) => (
+                      <li key={item.jours} className="flex justify-between text-neutral-500 border-b border-white/5 pb-3">
+                        <span className="flex items-center gap-3">{item.jours}{item.klub && <BadgeMembres />}</span>
+                        <span className="text-neutral-300">{item.heures}</span>
                       </li>
                     ))}
                   </ul>
