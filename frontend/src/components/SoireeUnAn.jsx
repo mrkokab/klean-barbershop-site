@@ -17,7 +17,7 @@ const SoireeUnAn = () => {
           </p>
           <div className="border-t md:border-t-0 md:border-l border-black/25 pt-6 md:pt-0 md:pl-8">
             <p className="ton-titre font-semibold text-lg">Nouvelle clientèle : −10 % sur votre première visite</p>
-            <p className="ton-texte mt-2">Le 30 décembre uniquement, sur remise du flyer « 1 an » en bon état.</p>
+            <p className="ton-texte mt-2">Le 30 décembre uniquement, en montrant notre story ou notre message.</p>
           </div>
         </div>
         <div className="mt-10 flex flex-col items-end gap-3 text-right">

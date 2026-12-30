@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, MessageCircle, Banknote, Landmark, CreditCard, Users, CalendarClock, Phone } from "lucide-react";
 import SEOHead from "../components/SEOHead";
@@ -17,14 +16,11 @@ const fadeInUp = {
 
 const messageWhatsApp = `Bonjour KLEAN, je souhaite réserver mon ${PASS.nom} (${PASS.coupesTotal} prestations – ${PASS.prix} €). Quand puis-je passer au salon pour le finaliser ?`;
 
-// Un Pass par prestation, comme sur le dépliant : 13 fois le tarif standard pour 15 passages.
-const passParPrestation = [
-  "Coupe", "Taille et traçage de barbe courte", "Coupe + bouc moustache", "Taille et traçage de barbe longue",
-  "Coupe + taille de barbe courte", "Tête rasée + taille de barbe courte", "Structure ciseaux",
-  "Coupe + taille de barbe longue", "Tête rasée + taille de barbe longue",
-  "Structure ciseaux + taille de barbe courte", "Structure ciseaux + taille de barbe longue",
-].map((nom) => ({ nom, standard: prixDe(nom)?.standard })).filter((l) => l.standard)
-  .map((l) => ({ ...l, valeur: l.standard * PASS.coupesTotal, prix: l.standard * PASS.coupesPayees }));
+// Les deux Pass principaux, comme sur le dépliant. Prix calculés depuis tarifs.json.
+const passPrincipaux = [
+  { titre: "Pass Coupe", nom: "Coupe" },
+  { titre: "Pass Coupe + barbe courte", nom: "Coupe + taille de barbe courte" },
+].map((p) => ({ ...p, prix: prixDe(p.nom)?.standard * PASS.coupesPayees })).filter((p) => p.prix);
 
 const Pass = () => {
   useEffect(() => {
@@ -63,8 +59,7 @@ const Pass = () => {
             <div className="gold-divider mb-8" />
             <p className="text-neutral-400 text-lg leading-relaxed mb-10">
               {PASS.coupesPayees} payées + {PASS.coupesOffertes} offertes, à utiliser toute l'année.
-              En vente jusqu'au {PASS.venteJusquau} seulement.{" "}
-              <Link to="/pass/conditions" className="text-gold-400 underline underline-offset-4">Voir les conditions de vente</Link>
+              En vente jusqu'au {PASS.venteJusquau} seulement.
             </p>
             <a
               href={lienWhatsApp(messageWhatsApp)}
@@ -109,27 +104,22 @@ const Pass = () => {
 
       <section data-testid="pass-prestations" className="section-spacing bg-obsidian !pb-0">
         <div className="section-container max-w-3xl">
-          <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-4">Votre Pass, selon votre prestation</h2>
-          <p className="text-neutral-400 mb-8">Choisissez celle que vous faites le plus souvent.</p>
-          <table className="w-full text-left">
-            <thead>
-              <tr className="text-neutral-400 text-sm border-b border-gold-500/40">
-                <th scope="col" className="font-medium py-3">Prestation</th>
-                <th scope="col" className="font-medium py-3 pl-4 text-right">Valeur</th>
-                <th scope="col" className="font-medium py-3 pl-4 text-right">Pass</th>
-              </tr>
-            </thead>
-            <tbody>
-              {passParPrestation.map((l) => (
-                <tr key={l.nom} className="border-b border-white/10">
-                  <th scope="row" className="font-normal text-neutral-200 py-4">{l.nom}</th>
-                  <td className="text-neutral-400 py-4 pl-4 text-right">{l.valeur}</td>
-                  <td className="font-cinzel font-bold text-xl text-gold-400 py-4 pl-4 text-right">{l.prix}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="text-neutral-400 text-sm mt-4">En euros TTC. Valeur : {PASS.coupesTotal} passages au tarif standard. Pass : {PASS.coupesPayees} passages au tarif standard.</p>
+          <h2 className="font-decorative font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mb-8">Votre Pass</h2>
+          {passPrincipaux.map((p) => (
+            <div key={p.titre} className="border-t border-gold-500/40 py-6 flex items-end justify-between gap-6">
+              <div>
+                <h3 className="font-cinzel font-semibold text-xl text-white">{p.titre}</h3>
+                <p className="text-neutral-400 mt-1">{PASS.coupesPayees} payées + {PASS.coupesOffertes} offertes</p>
+              </div>
+              <p className="font-cinzel font-bold text-4xl text-gold-400">{p.prix}</p>
+            </div>
+          ))}
+          <div className="border border-gold-500/60 p-6 mt-2">
+            <h3 className="font-cinzel font-semibold text-xl text-white">Pass personnalisé</h3>
+            <p className="text-gold-400 text-lg mt-2">Votre service au choix × {PASS.coupesPayees}, + {PASS.coupesOffertes} offerts</p>
+            <p className="text-neutral-300 mt-2">Calculé au tarif standard du jour de l'achat. Demandez votre prix à l'accueil.</p>
+          </div>
+          <p className="text-neutral-400 text-sm mt-4">Prix en euros TTC.</p>
         </div>
       </section>
 
@@ -192,8 +182,7 @@ const Pass = () => {
             Le tarif membre s'applique aux coupes, barbes et formules (voir la page Prestations). Les petites prestations, rasages et tarifs étudiants et enfants n'ont pas de tarif membre. Renseignez-vous au salon.
           </p>
           <p className="text-neutral-300 leading-relaxed mt-4">
-            Le lundi et le mardi sont réservés aux membres à partir du 3 janvier 2027. 50 membres au maximum.{" "}
-            <Link to="/klub/conditions" className="text-gold-400 underline underline-offset-4">Voir les conditions du Klub</Link>
+            Le lundi et le mardi sont réservés aux membres à partir du 3 janvier 2027. 50 membres au maximum.
           </p>
         </div>
       </section>

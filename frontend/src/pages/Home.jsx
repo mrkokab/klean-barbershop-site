@@ -141,7 +141,7 @@ const Home = () => {
                 <p className="font-elegant italic text-2xl md:text-3xl ton-accent leading-snug">
                   Avec & sans rendez-vous. {klubOuvert() ? "Lundi et mardi réservés" : "À partir du 3 janvier, lundi et mardi réservés"} aux membres du KLUB of KLEAN.
                 </p>
-                <p className="ton-texte mt-4">Vous souhaitez profiter de cet avantage ? <Link to="/klub/conditions" className="ton-accent underline underline-offset-4">Voir les conditions</Link></p>
+                <p className="ton-texte mt-4">Vous souhaitez profiter de cet avantage ?</p>
               </div>
               <div className="self-end text-right shrink-0">
                 <Link to="/pass#klub" className="btn-book hero-cta inline-flex items-center gap-3">
