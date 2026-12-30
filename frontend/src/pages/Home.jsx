@@ -19,6 +19,9 @@ import { trackPageView } from "../utils/analytics";
 import { TARIFS_DATE_EFFET, TARIFS_DATE_TEXTE, prixDe } from "../config/tarifs";
 import { INSTAGRAM_URL, TIKTOK_URL } from "../config/reseaux";
 import IconeTikTok from "../components/IconeTikTok";
+import { horairesGroupes } from "../config/horaires";
+import { klubOuvert } from "../config/dates";
+import SoireeUnAn from "../components/SoireeUnAn";
 import { heroImages, sectionImages, ambianceImages } from "../config/images";
 
 const fadeInUp = {
@@ -93,87 +96,67 @@ const Home = () => {
         </div>
       </section>
 
+      <SoireeUnAn />
+
       {/* ==================== OPENING HOURS SECTION ==================== */}
-      <section data-testid="hours-section" className="py-16 md:py-20 border-y border-gold-500/20" style={{ background: "linear-gradient(180deg, #3A3127 0%, #2B241C 100%)" }}>
+      <section data-testid="hours-section" className="ton-bronze py-16 md:py-24">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto"
+            className="w-full"
           >
-            <div className="text-center mb-10">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Clock size={24} className="text-gold-500" />
-                <h2 className="font-decorative font-bold text-2xl md:text-3xl text-beige-100 uppercase tracking-wide">
-                  Horaires du salon
-                </h2>
-              </div>
-              <div className="gold-divider mx-auto" />
+            <div className="flex items-center gap-3 mb-4">
+              <Clock size={24} className="text-gold-500" aria-hidden="true" />
+              <h2 className="font-decorative font-bold text-2xl md:text-4xl ton-titre uppercase tracking-wide">
+                Horaires du salon
+              </h2>
             </div>
+            <div className="gold-divider mb-10" />
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
-              {[
-                { day: "Lundi", hours: "13:00–20:00", klub: true },
-                { day: "Mardi", hours: "10:00–20:00", klub: true },
-                { day: "Mercredi", hours: "10:00–20:00" },
-                { day: "Jeudi", hours: "10:00–20:00" },
-                { day: "Vendredi", hours: "10:00–20:00" },
-                { day: "Samedi", hours: "10:00–20:00" },
-                { day: "Dimanche", hours: "13:00–19:00" }
-              ].map((item, index) => (
-                <motion.div
-                  key={item.day}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  className={`p-4 text-center transition-colors ${item.klub ? "bg-black/40 border border-gold-500/60" : "bg-black/20 border border-beige-200/10 hover:border-gold-500/40"}`}
+            <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+              {horairesGroupes.map((item) => (
+                <li
+                  key={item.jours}
+                  className={item.klub
+                    ? "p-5 bg-black/50 border border-gold-500/70"
+                    : "col-span-2 lg:col-span-1 p-5 bg-black/25 border border-beige-200/20 flex lg:block items-center justify-between gap-4"}
                 >
-                  <span className="block text-gold-400 font-semibold text-sm mb-1">{item.day}</span>
-                  <span className="block text-beige-200/80 text-sm whitespace-nowrap">{item.hours}</span>
+                  <span className="block text-gold-400 font-semibold">{item.jours}</span>
+                  <span className="block ton-titre whitespace-nowrap lg:mt-1">{item.heures}</span>
                   {item.klub && (
-                    <span className="mt-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.15em] text-gold-400">
-                      <Crown size={11} /> Membres du Klub
+                    <span className="mt-3 -mx-1 flex items-center gap-1 text-[11px] sm:text-xs text-gold-400 whitespace-nowrap">
+                      <Crown size={13} aria-hidden="true" /> {klubOuvert() ? "Membres du Klub" : "Klub dès le 3 janv."}
                     </span>
                   )}
-                </motion.div>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="text-center mt-8 text-gold-400 font-elegant text-lg italic"
-            >
-              Avec & sans rendez-vous · lundi et mardi réservés aux membres du KLUB of KLEAN
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              data-testid="hours-klub-cta"
-              className="mt-8 text-center"
-            >
-              <p className="text-beige-100 mb-3">Vous souhaitez profiter de cet avantage ?</p>
-              <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-                <Link to="/pass#klub" className="text-[12px] uppercase tracking-[0.25em] text-gold-400 border-b border-gold-500/70 pb-1 hover:text-white hover:border-white transition-colors">
-                  Devenez membre dès maintenant — cliquez ici
+            {/* Zigzag : le texte à gauche, l'action en bas à droite */}
+            <div data-testid="hours-klub-cta" className="mt-12 md:mt-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+              <div className="max-w-xl">
+                <p className="font-elegant italic text-2xl md:text-3xl ton-accent leading-snug">
+                  Avec & sans rendez-vous. {klubOuvert() ? "Lundi et mardi réservés" : "À partir du 3 janvier, lundi et mardi réservés"} aux membres du KLUB of KLEAN.
+                </p>
+                <p className="ton-texte mt-4">Vous souhaitez profiter de cet avantage ?</p>
+              </div>
+              <div className="self-end text-right shrink-0">
+                <Link to="/pass#klub" className="btn-book hero-cta inline-flex items-center gap-3">
+                  <span>Devenir membre</span>
+                  <ChevronRight size={18} aria-hidden="true" />
                 </Link>
-                <span className="text-beige-200/60 text-xs italic">Disponible à partir du 1er janvier 2027</span>
-              </p>
-            </motion.div>
+                {!klubOuvert() && <p className="ton-texte text-sm mt-3">Ouverture le dimanche 3 janvier 2027</p>}
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* ==================== INTRO SECTION ==================== */}
-      <section data-testid="intro-section" className="section-spacing bg-obsidian relative">
+      <section data-testid="intro-section" className="ton-champagne py-20 md:py-28 relative">
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-20 lg:gap-32 items-center">
             <motion.div
@@ -184,20 +167,20 @@ const Home = () => {
             >
               <span className="premium-label mb-6 block">Bienvenue</span>
               
-              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-8 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-8 leading-[1.1]">
                 L'expérience barbier
-                <span className="block gold-gradient-text mt-2">Premium</span>
+                <span className="block ton-accent mt-2">Premium</span>
               </h2>
               
               <div className="gold-divider mb-8" />
               
-              <p className="text-neutral-400 leading-loose mb-6 text-base md:text-lg">
+              <p className="ton-texte leading-loose mb-6 text-base md:text-lg">
                 KLEAN Barbershop est un salon premium situé à Tigery, dans l'Essonne. 
                 Nous proposons des coupes modernes, des dégradés précis, des soins de barbe 
                 ainsi que des coiffures afro comme les tresses, twists et locks.
               </p>
               
-              <p className="text-neutral-500 leading-loose mb-10">
+              <p className="ton-texte leading-loose mb-10">
                 Notre objectif est d'offrir à chaque client une expérience de grooming complète 
                 dans un cadre élégant et confortable.
               </p>
@@ -205,7 +188,7 @@ const Home = () => {
               <Link
                 to="/a-propos"
                 data-testid="intro-about-link"
-                className="group inline-flex items-center gap-3 text-gold-400 hover:text-gold-300 transition-colors"
+                className="group inline-flex items-center gap-3 ton-accent transition-colors"
               >
                 <span className="text-sm uppercase tracking-[0.2em]">Découvrir notre histoire</span>
                 <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -221,6 +204,7 @@ const Home = () => {
             >
               <div className="aspect-[4/5] overflow-hidden">
                 <img
+                  loading="lazy"
                   src={sectionImages.aboutBarbier}
                   alt="Barbier professionnel - Coupe homme Tigery"
                   className="w-full h-full object-cover"
@@ -235,26 +219,20 @@ const Home = () => {
       </section>
 
       {/* ==================== SERVICES SECTION ==================== */}
-      <section data-testid="services-preview-section" className="section-spacing bg-charcoal relative">
-        {/* Background texture */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
-        }} />
-        
+      <section data-testid="services-preview-section" className="ton-noir py-20 md:py-28 relative">
         <div className="section-container relative">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-20"
+            className="mb-14"
           >
             <span className="premium-label mb-6 block">Nos expertises</span>
-            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-6">
               Prestations
             </h2>
-            <div className="gold-divider mx-auto" />
+            <div className="gold-divider" />
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -291,22 +269,22 @@ const Home = () => {
               >
                 <div className="flex items-start justify-between mb-6">
                   <service.icon className="w-10 h-10 text-gold-500 group-hover:scale-110 transition-transform duration-500" />
-                  <span className="text-gold-400 font-cinzel font-bold text-xl">{service.price}</span>
+                  <span className="ton-accent font-cinzel font-bold text-xl">{service.price}</span>
                 </div>
                 
-                <h3 className="font-decorative font-semibold text-xl text-white uppercase tracking-wide mb-3">
+                <h3 className="font-decorative font-semibold text-xl ton-titre uppercase tracking-wide mb-3">
                   {service.title}
                 </h3>
                 
-                <p className="text-neutral-500 text-sm mb-6 leading-relaxed">{service.desc}</p>
+                <p className="ton-texte text-sm mb-6 leading-relaxed">{service.desc}</p>
                 
                 <div className="flex items-center justify-between pt-6 border-t border-white/5">
-                  <div className="flex items-center gap-2 text-neutral-600 text-sm">
+                  <div className="flex items-center gap-2 ton-texte text-sm">
                     <Clock size={14} />
                     <span>{service.duration}</span>
                   </div>
                   <BookButton source={`services-${service.title}`} variant="secondary" size="small" className="!p-0 !border-0">
-                    <span className="text-gold-400 text-sm uppercase tracking-wider hover:text-gold-300">Réserver</span>
+                    <span className="ton-accent text-sm uppercase tracking-wider">Réserver</span>
                   </BookButton>
                 </div>
               </motion.div>
@@ -317,7 +295,7 @@ const Home = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mt-16"
+            className="fin-zigzag mt-12"
           >
             <Link
               to="/prestations"
@@ -335,7 +313,7 @@ const Home = () => {
       <GoogleReviewsWidget />
 
       {/* ==================== WHY US SECTION ==================== */}
-      <section data-testid="why-us-section" className="section-spacing bg-obsidian">
+      <section data-testid="why-us-section" className="ton-noir py-20 md:py-28">
         <div className="section-container">
           <div className="grid lg:grid-cols-2 gap-20 lg:gap-32 items-center">
             <motion.div
@@ -347,8 +325,9 @@ const Home = () => {
             >
               <div className="aspect-square overflow-hidden">
                 <img
+                  loading="lazy"
                   src={sectionImages.whyUsInterior}
-                  alt="Intérieur salon barbier Tigery - KLEAN Barbershop"
+                  alt="Dégradé réalisé au salon KLEAN à Tigery"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -365,17 +344,17 @@ const Home = () => {
             >
               <span className="premium-label mb-6 block">Notre différence</span>
               
-              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-8 leading-[1.1]">
+              <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-8 leading-[1.1]">
                 Pourquoi choisir
-                <span className="block gold-gradient-text mt-2">KLEAN ?</span>
+                <span className="block ton-accent mt-2">KLEAN ?</span>
               </h2>
               
               <div className="gold-divider mb-8" />
 
-              <p className="text-neutral-300 leading-relaxed mb-4">
+              <p className="ton-texte leading-relaxed mb-4">
                 Nous suivons les tendances et formons nos équipes pour répondre aux meilleures attentes.
               </p>
-              <p className="font-elegant italic font-light text-2xl text-gold-400 mb-10">
+              <p className="font-elegant italic font-light text-2xl ton-accent mb-10">
                 Entre nouveautés et tradition, nous nous adaptons à vous.
               </p>
 
@@ -396,8 +375,8 @@ const Home = () => {
                     transition={{ delay: index * 0.1 }}
                     className="flex items-center gap-5 group"
                   >
-                    <div className="w-3 h-3 bg-gold-500 group-hover:scale-125 transition-transform" />
-                    <span className="text-neutral-300 group-hover:text-white transition-colors">{item}</span>
+                    <div className="w-3 h-3 shrink-0 bg-gold-500 group-hover:scale-125 transition-transform" />
+                    <span className="ton-texte group- transition-colors">{item}</span>
                   </motion.div>
                 ))}
               </div>
@@ -407,21 +386,21 @@ const Home = () => {
       </section>
 
       {/* ==================== AMBIANCE SECTION ==================== */}
-      <section data-testid="ambiance-section" className="section-spacing bg-charcoal">
+      <section data-testid="ambiance-section" className="ton-champagne py-20 md:py-28">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center mb-20"
+            className="max-w-3xl mb-14"
           >
             <span className="premium-label mb-6 block">Une expérience unique</span>
-            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-6">
               L'ambiance KLEAN
             </h2>
-            <div className="gold-divider mx-auto mb-10" />
-            <p className="text-neutral-400 text-lg leading-loose">
+            <div className="gold-divider mb-10" />
+            <p className="ton-texte text-lg leading-loose">
               Murs sobres élégants, détails dorés raffinés, éclairage chaleureux et fauteuils 
               de barbier haut de gamme créent une atmosphère moderne et luxueuse.
             </p>
@@ -438,10 +417,11 @@ const Home = () => {
                 transition={{ delay: index * 0.1 }}
                 className={`gallery-item aspect-square ${
                   img.size === 'large' ? 'col-span-2 row-span-2' : 
-                  img.size === 'wide' ? 'col-span-2' : ''
+                  img.size === 'wide' ? 'col-span-2 md:!aspect-[2.06]' : ''
                 } overflow-hidden cursor-pointer`}
               >
                 <img
+                  loading="lazy"
                   src={img.src}
                   alt={img.alt}
                   className="w-full h-full object-cover"
@@ -453,30 +433,30 @@ const Home = () => {
       </section>
 
       {/* ==================== INSTAGRAM SECTION ==================== */}
-      <section data-testid="instagram-section" className="py-16 md:py-20 bg-obsidian">
+      <section data-testid="instagram-section" className="ton-bronze py-16 md:py-20">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl mx-auto text-center"
+            className="w-full"
           >
-            <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-4">
               <Instagram size={28} className="text-gold-500" />
             </div>
             
-            <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide mb-4">
+            <h2 className="font-decorative font-bold text-2xl md:text-3xl ton-titre uppercase tracking-wide mb-4">
               Voir nos coupes en vidéo
             </h2>
             
-            <div className="gold-divider mx-auto mb-8" />
+            <div className="gold-divider mb-8" />
             
-            <p className="text-neutral-400 mb-8 leading-relaxed">
+            <p className="ton-texte mb-8 leading-relaxed">
               Découvrez nos dernières réalisations, dégradés, tresses et coiffures afro sur Instagram et TikTok.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-end sm:justify-end gap-4">
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-testid="instagram-cta-btn" className="btn-secondary inline-flex items-center justify-center gap-3">
                 <Instagram size={18} />
                 <span>Instagram</span>
@@ -491,23 +471,23 @@ const Home = () => {
       </section>
 
       {/* ==================== GOOGLE MAPS SECTION ==================== */}
-      <section data-testid="maps-section" className="py-16 md:py-24 bg-charcoal">
+      <section data-testid="maps-section" className="ton-noir py-16 md:py-24">
         <div className="section-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            className="mb-10"
           >
-            <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="flex items-center gap-3 mb-4">
               <MapPin size={24} className="text-gold-500" />
-              <h2 className="font-decorative font-bold text-2xl md:text-3xl text-white uppercase tracking-wide">
+              <h2 className="font-decorative font-bold text-2xl md:text-3xl ton-titre uppercase tracking-wide">
                 Nous trouver
               </h2>
             </div>
-            <div className="gold-divider mx-auto mb-6" />
-            <p className="text-neutral-400">
+            <div className="gold-divider mb-6" />
+            <p className="ton-texte">
               11 Place du Plessis Saucourt, 91250 Tigery
             </p>
           </motion.div>
@@ -537,13 +517,13 @@ const Home = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="mt-8 text-center"
+            className="fin-zigzag mt-8"
           >
             <a
               href="https://maps.google.com/?q=11+Place+du+Plessis+Saucourt+91250+Tigery+France"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors text-sm uppercase tracking-wider"
+              className="inline-flex items-center gap-2 ton-accent transition-colors text-sm uppercase tracking-wider"
             >
               <span>Ouvrir dans Google Maps</span>
               <ChevronRight size={16} />
@@ -553,37 +533,27 @@ const Home = () => {
       </section>
 
       {/* ==================== CTA SECTION ==================== */}
-      <section data-testid="cta-section" className="section-spacing bg-obsidian relative overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img 
-            src={heroImages.ctaBackground}
-            alt=""
-            className="w-full h-full object-cover opacity-10"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/95 to-obsidian" />
-        </div>
-        
+      <section data-testid="cta-section" className="ton-champagne py-20 md:py-28 relative overflow-hidden">
         <div className="section-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-2xl mx-auto text-center"
+            className="w-full"
           >
             <span className="premium-label mb-6 block">Prêt ?</span>
             
-            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide mb-4">
+            <h2 className="font-decorative font-bold text-3xl sm:text-4xl md:text-5xl ton-titre uppercase tracking-wide mb-4">
               Prêt pour une coupe
             </h2>
-            <p className="font-elegant text-2xl md:text-3xl text-gold-400 italic mb-10">
+            <p className="font-elegant text-2xl md:text-3xl ton-accent italic mb-10">
               propre et stylée ?
             </p>
             
-            <BookButton source="cta-home">
-              Réserver mon rendez-vous
-            </BookButton>
+            <div className="fin-zigzag">
+              <BookButton source="cta-home" className="hero-cta bouton-noir">Prendre RDV</BookButton>
+            </div>
           </motion.div>
         </div>
       </section>
