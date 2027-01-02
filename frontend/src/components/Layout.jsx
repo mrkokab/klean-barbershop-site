@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import Navigation from "./Navigation";
 import Footer from "./Footer";
 import FloatingBookButton from "./FloatingBookButton";
+import InstallerApp from "./InstallerApp";
 
 const Layout = () => {
   return (
@@ -18,6 +19,8 @@ const Layout = () => {
       <Footer />
       
       <FloatingBookButton />
+
+      <InstallerApp />
     </div>
   );
 };
