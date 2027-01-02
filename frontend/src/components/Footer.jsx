@@ -8,6 +8,7 @@ import IconeTikTok from "./IconeTikTok";
 import { TELEPHONE, TELEPHONE_LIEN } from "../config/contact";
 import BadgeMembres from "./BadgeMembres";
 import { lienWhatsApp } from "../config/pass";
+import { demanderInstallation, estInstallee, estMobile } from "../utils/installation";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -165,6 +166,11 @@ const Footer = () => {
             <p className="text-neutral-600 text-xs tracking-wider">
               © {currentYear} KLEAN Barbershop. Tous droits réservés.
             </p>
+            {estMobile() && !estInstallee() && (
+              <button type="button" onClick={demanderInstallation} data-testid="lien-installation" className="min-h-[44px] text-gold-400 text-sm underline underline-offset-4">
+                Installer l'application
+              </button>
+            )}
             <p className="text-neutral-700 text-xs tracking-wider">
               Barbier premium à Tigery, Essonne
             </p>

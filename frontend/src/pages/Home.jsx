@@ -165,7 +165,7 @@ const Home = () => {
                 <Link to="/pass#klub" className="text-[12px] uppercase tracking-[0.25em] text-gold-400 border-b border-gold-500/70 pb-1 hover:text-white hover:border-white transition-colors">
                   Devenez membre dès maintenant — cliquez ici
                 </Link>
-                <span className="text-beige-200/60 text-xs italic">Disponible à partir du 1er janvier 2027</span>
+                <span className="text-beige-200/60 text-xs italic">Ouverture le 3 janvier 2027</span>
               </p>
             </motion.div>
           </motion.div>
